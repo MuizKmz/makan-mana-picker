@@ -240,6 +240,18 @@ export const en: Dict = {
     related: (name) => `If you don't want ${name}…`,
   },
 
+  carousel: {
+    roleCarousel: "carousel",
+    roleSlide: "slide",
+    slides: "Slides",
+    choose: "Choose a slide",
+    prev: "Previous slide",
+    next: "Next slide",
+    play: "Start slide rotation",
+    pause: "Pause slide rotation",
+    slide: (index, count) => `${index + 1} of ${count}`,
+  },
+
   shops: {
     title: (cuisine) => `${cuisine} shops nearby`,
     sub: "Compare nearby shops by distance, halal status and opening hours.",

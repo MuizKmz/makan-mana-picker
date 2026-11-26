@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router";
 import { motion } from "motion/react";
 import { ArrowRight, Dices, Flame, MapPin, Search } from "lucide-react";
@@ -5,6 +6,7 @@ import { Page } from "../layouts/Page";
 import { SmartSearch } from "../components/SmartSearch";
 import { DishImage } from "../components/DishImage";
 import { DishCard } from "../components/DishCard";
+import { Carousel } from "../components/ui/Carousel";
 import { foodService } from "../services/foodService";
 import { filterDishes, mealTimeForHour, sampleDishes } from "../lib/picker";
 import { useT } from "../i18n";
@@ -51,7 +53,8 @@ export default function HomePage() {
   const all = foodService.all();
   const meal = mealTimeForHour(new Date().getHours());
   const hero = HERO_IDS.map((id) => foodService.get(id)).filter(Boolean) as Dish[];
-  const now = sampleDishes(filterDishes(all, { mealTime: meal }), 4);
+  // Picked once per visit, so switching language doesn't reshuffle the carousel.
+  const [now] = useState(() => sampleDishes(filterDishes(all, { mealTime: meal }), 8));
 
   return (
     <Page title={t.home.title}>
@@ -118,10 +121,12 @@ export default function HomePage() {
             {t.home.seeAll} <ArrowRight size={18} />
           </Link>
         </div>
-        <motion.div variants={stagger} initial="initial" whileInView="animate" viewport={{ once: true, margin: "-60px" }} className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {now.map((d) => (
-            <DishCard key={d.id} dish={d} />
-          ))}
+        <motion.div variants={stagger} initial="initial" whileInView="animate" viewport={{ once: true, margin: "-60px" }} className="mt-6">
+          <Carousel label={t.home.nowTitle(t.meal[meal])} slideSize="min(72cqw, 280px)" interval={5000}>
+            {now.map((d) => (
+              <DishCard key={d.id} dish={d} />
+            ))}
+          </Carousel>
         </motion.div>
       </section>
 

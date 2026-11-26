@@ -239,6 +239,18 @@ export const ms = {
     related: (name: string) => `Kalau tak nak ${name}…`,
   },
 
+  carousel: {
+    roleCarousel: "karusel",
+    roleSlide: "slaid",
+    slides: "Slaid",
+    choose: "Pilih slaid",
+    prev: "Slaid sebelum",
+    next: "Slaid seterusnya",
+    play: "Mula putar slaid",
+    pause: "Jeda putaran slaid",
+    slide: (index: number, count: number) => `${index + 1} daripada ${count}`,
+  },
+
   shops: {
     title: (cuisine: string) => `Kedai ${cuisine} berdekatan`,
     sub: "Bandingkan kedai berdekatan ikut jarak, status halal dan waktu buka.",
