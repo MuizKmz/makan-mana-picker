@@ -122,7 +122,7 @@ export default function HomePage() {
           </Link>
         </div>
         <motion.div variants={stagger} initial="initial" whileInView="animate" viewport={{ once: true, margin: "-60px" }} className="mt-6">
-          <Carousel label={t.home.nowTitle(t.meal[meal])} slideSize="min(72cqw, 280px)" interval={5000}>
+          <Carousel label={t.home.nowTitle(t.meal[meal])} slideSize="min(72cqw, 280px)" interval={5000} autoplay playControl={false}>
             {now.map((d) => (
               <DishCard key={d.id} dish={d} />
             ))}

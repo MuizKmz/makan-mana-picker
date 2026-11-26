@@ -33,6 +33,8 @@ export interface CarouselProps {
   interval?: number;
   /** Starts rotating on mount. Off by default, so motion begins with the viewer. */
   autoplay?: boolean;
+  /** Shows the play/pause button. Turn off only with `autoplay`; rotation still pauses on hover, keyboard focus and drag. */
+  playControl?: boolean;
   className?: string;
 }
 
@@ -66,7 +68,7 @@ function velocityOf(samples: [number, number][], now: number) {
   return lastTime > firstTime ? (lastX - firstX) / ((lastTime - firstTime) / 1000) : 0;
 }
 
-export function Carousel({ label, children, index: controlledIndex, defaultIndex = 0, onIndexChange, slideSize = "min(80cqw, 340px)", slideLabel, interval, autoplay = false, className }: CarouselProps) {
+export function Carousel({ label, children, index: controlledIndex, defaultIndex = 0, onIndexChange, slideSize = "min(80cqw, 340px)", slideLabel, interval, autoplay = false, playControl = true, className }: CarouselProps) {
   const t = useT();
   const labelOf = slideLabel ?? t.carousel.slide;
   const slides = Children.toArray(children);
@@ -309,7 +311,7 @@ export function Carousel({ label, children, index: controlledIndex, defaultIndex
       </motion.div>
     </div>
     {count > 1 && <div className={styles.controls}>
-      {canRotate && <button ref={playRef} type="button" className={styles.control} aria-label={playing ? t.carousel.pause : t.carousel.play} onClick={toggleRotation}>
+      {canRotate && playControl && <button ref={playRef} type="button" className={styles.control} aria-label={playing ? t.carousel.pause : t.carousel.play} onClick={toggleRotation}>
         <span className={styles.iconSlot}><AnimatePresence initial={false}>
           <motion.span key={playing ? "pause" : "play"} className={styles.icon} initial={reduced ? { opacity: 0 } : iconIn} animate={iconRest} exit={reduced ? { opacity: 0, transition: { duration: motionTokens.duration.instant } } : iconOut} transition={reduced ? { duration: motionTokens.duration.instant } : iconEnter}>
             {playing ? <Pause size={15} strokeWidth={1.75} fill="currentColor" aria-hidden="true" /> : <Play size={15} strokeWidth={1.75} fill="currentColor" aria-hidden="true" />}
