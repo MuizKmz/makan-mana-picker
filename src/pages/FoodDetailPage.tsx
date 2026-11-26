@@ -6,6 +6,7 @@ import { Page } from "../layouts/Page";
 import { DishImage } from "../components/DishImage";
 import { DishCard } from "../components/DishCard";
 import { FavouriteButton } from "../components/FavouriteButton";
+import { NearbyShops } from "../components/NearbyShops";
 import { foodService } from "../services/foodService";
 import { sampleDishes } from "../lib/picker";
 import { mapsSearchUrl } from "../lib/maps";
@@ -91,6 +92,8 @@ export default function FoodDetailPage() {
           </div>
         </div>
       </section>
+
+      <NearbyShops key={dish.id} dish={dish} />
 
       {related.length > 0 && (
         <section className="container-page mt-20">
