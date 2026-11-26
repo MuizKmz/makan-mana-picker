@@ -9,6 +9,7 @@
 - **Discover**: 236 dishes across 36 cuisines in 10 regions: Malaysia, Southeast Asia, East Asia, South Asia, Middle East, Europe, the Americas, Africa, Oceania and fast food. Filter by region, then by cuisine. Results load 24 at a time, and photos are only fetched when a card scrolls near the screen.
 - **No dead ends**: if nothing matches exactly, the closest dishes are shown with the budget and spice limits relaxed.
 - **Nearby**: uses your location (with permission) or an area name to open real Google Maps results, including quick links for fast-food chains (names only, no logos). No fake restaurant data.
+- **Kedai viral**: a community-curated list of shops going viral, filtered by state. Every listing must link to the original TikTok/IG/YouTube post, and listings older than about six months are marked "may not be viral anymore". Each dish page also has TikTok, Instagram and Maps links to see what's viral right now. See [CONTRIBUTING.md](CONTRIBUTING.md#add-a-viral-shop).
 - **Favourites**: saved in your browser, no account needed.
 - Food photos: your own photos first (`public/food/`), then Wikipedia/Wikimedia Commons with credit, then an illustrated plate tile coloured by food type.
 - Colour contrast checked against WCAG 2.1 AA (text 4.5:1 or better), including button labels and wheel slices.
@@ -36,7 +37,7 @@ Open the URL Vite prints, usually http://localhost:5173.
 | `npm run build` | Type-check and build for production into `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm test` | Run unit tests (picker logic and smart search) |
-| `npm run validate` | Check `src/data/dishes.json` for mistakes |
+| `npm run validate` | Check `dishes.json` and `viral-shops.json` for mistakes |
 
 GitHub Actions runs validate, test and build on every push and pull request.
 
@@ -47,7 +48,7 @@ src/
   animations/   shared Motion variants
   components/   SpinWheel, DishCard, DishImage, SmartSearch, FilterPanel, Navbar...
   constants/    language-neutral lists and price ranges
-  data/         dishes.json, the open dataset
+  data/         dishes.json (the open dataset) and viral-shops.json (community viral list)
   hooks/        useDishImage
   i18n/         ms.ts (source) and en.ts dictionaries, useT() hook, language store
   layouts/      RootLayout (nav, transitions), Page wrapper

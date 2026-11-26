@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router";
 import { motion } from "motion/react";
-import { ArrowLeft, Clock, Flame, MapPin, ShieldCheck, Wallet } from "lucide-react";
+import { ArrowLeft, Clock, Flame, Hash, MapPin, Play, ShieldCheck, Wallet } from "lucide-react";
+import { instagramTagUrl, tiktokSearchUrl, viralMapsUrl } from "../lib/viral";
 import { Page } from "../layouts/Page";
 import { DishImage } from "../components/DishImage";
 import { DishCard } from "../components/DishCard";
@@ -70,6 +71,22 @@ export default function FoodDetailPage() {
                 <MapPin size={18} /> {t.common.findNearby}
               </a>
               <FavouriteButton dish={dish} variant="full" />
+            </div>
+
+            <div className="mt-8 rounded-2xl border border-line bg-white p-5">
+              <h2 className="text-base font-extrabold">{t.viral.detailTitle(dish.name)}</h2>
+              <p className="mt-1 text-sm text-muted">{t.viral.detailSub}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <a href={tiktokSearchUrl(dish.name)} target="_blank" rel="noreferrer" className="chip">
+                  <Play size={15} className="text-tomato-ink" /> {t.viral.tiktok}
+                </a>
+                <a href={instagramTagUrl(dish.name)} target="_blank" rel="noreferrer" className="chip">
+                  <Hash size={15} className="text-tomato-ink" /> {t.viral.instagram}
+                </a>
+                <a href={viralMapsUrl(dish.name)} target="_blank" rel="noreferrer" className="chip">
+                  <MapPin size={15} className="text-tomato-ink" /> {t.viral.maps}
+                </a>
+              </div>
             </div>
           </div>
         </div>

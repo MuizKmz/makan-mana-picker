@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { motion } from "motion/react";
-import { ArrowRight, Dices, MapPin, Search } from "lucide-react";
+import { ArrowRight, Dices, Flame, MapPin, Search } from "lucide-react";
 import { Page } from "../layouts/Page";
 import { SmartSearch } from "../components/SmartSearch";
 import { DishImage } from "../components/DishImage";
@@ -32,6 +32,7 @@ const QUICK = [
   { to: "/putar", icon: Dices, tone: "bg-orange text-ink" },
   { to: "/cari", icon: Search, tone: "bg-white text-ink border border-line" },
   { to: "/dekat", icon: MapPin, tone: "bg-avocado-deep text-white" },
+  { to: "/viral", icon: Flame, tone: "bg-ink text-white" },
 ];
 
 function HeroPhoto({ dish, className, label }: { dish: Dish; className: string; label: string }) {
@@ -88,7 +89,7 @@ export default function HomePage() {
 
       {/* Quick actions */}
       <section className="container-page mt-12" aria-label={t.home.quickLabel}>
-        <motion.ul variants={stagger} initial="initial" whileInView="animate" viewport={{ once: true, margin: "-60px" }} className="grid gap-3 sm:grid-cols-3">
+        <motion.ul variants={stagger} initial="initial" whileInView="animate" viewport={{ once: true, margin: "-60px" }} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {QUICK.map(({ to, icon: Icon, tone }, i) => (
             <motion.li key={to} variants={rise}>
               <Link to={to} className={`group flex h-full items-center gap-4 rounded-card p-5 transition-transform hover:-translate-y-1 ${tone}`}>
@@ -96,7 +97,7 @@ export default function HomePage() {
                   <Icon size={24} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-lg font-extrabold">{t.home.quick[i].title}</span>
+                  <span className="block text-lg font-extrabold leading-tight">{t.home.quick[i].title}</span>
                   <span className="block text-sm opacity-80">{t.home.quick[i].body}</span>
                 </span>
                 <ArrowRight size={20} className="shrink-0 transition-transform group-hover:translate-x-1" />

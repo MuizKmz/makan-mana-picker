@@ -20,6 +20,7 @@ export function Footer() {
             <li><Link className="hover:text-ink" to="/putar">{t.footer.spin}</Link></li>
             <li><Link className="hover:text-ink" to="/cari">{t.footer.search}</Link></li>
             <li><Link className="hover:text-ink" to="/dekat">{t.footer.nearby}</Link></li>
+            <li><Link className="hover:text-ink" to="/viral">{t.footer.viral}</Link></li>
             <li><Link className="hover:text-ink" to="/simpan">{t.footer.favourites}</Link></li>
           </ul>
         </div>

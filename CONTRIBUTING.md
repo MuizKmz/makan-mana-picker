@@ -22,6 +22,37 @@ Terima kasih! The easiest way to help is to add a dish.
 - `price` is relative: `cheap` for street food and stalls, `mid` for casual restaurants, `pricey` for sit-down or special-occasion food.
 - `cuisine` must be one of the cuisines in `REGION_CUISINES` (`src/constants/labels.ts`). Adding a new cuisine means adding it there, to `scripts/validate.mjs`, and a label in both `src/i18n/ms.ts` and `src/i18n/en.ts`.
 
+## Add a viral shop
+
+Know a shop that's going viral? Add it to `src/data/viral-shops.json`:
+
+```json
+{
+  "id": "nasi-lemak-contoh-mount-austin",
+  "name": "Nasi Lemak Contoh",
+  "area": "Mount Austin, Johor Bahru",
+  "state": "Johor",
+  "dishes": ["nasi-lemak"],
+  "source": "https://www.tiktok.com/@someone/video/1234567890",
+  "maps": "https://maps.app.goo.gl/xxxx",
+  "addedOn": "2026-11-26",
+  "note": "Sambal sotong dia paling laku. Datang awal, beratur panjang.",
+  "noteEn": "The squid sambal sells out first. Come early, the queue is long."
+}
+```
+
+Rules, so the list stays honest:
+
+- **It must be a real, open shop** that you know exists.
+- **`source` is required**: a link to the TikTok, Instagram, YouTube, Facebook, Threads or X post that made it viral. No source, no listing.
+- `state` is one of the 16 Malaysian states and federal territories (see `src/types/viral.ts`).
+- `dishes` uses ids from `dishes.json`. Add the dish first if it's missing, or leave the list empty.
+- `maps`, `note` and `noteEn` are optional. Notes are up to 140 characters; keep them factual.
+- **If you own or work at the shop, say so in your pull request.** Paid promotions are fine to list only if the source post is public.
+- Listings older than about six months show "may not be viral anymore". If a shop has closed, open a PR to remove it.
+
+`npm run validate` checks every rule above.
+
 ## Code changes
 
 - Never hardcode interface text in components. Add the key to both `src/i18n/ms.ts` and `src/i18n/en.ts`, then use `useT()`.

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ExternalLink, LocateFixed, MapPin, Search } from "lucide-react";
 import { Page } from "../layouts/Page";
 import { mapsSearchUrl } from "../lib/maps";
+import { tiktokSearchUrl } from "../lib/viral";
 import { useT } from "../i18n";
 
 type Location = { lat: number; lng: number };
@@ -98,6 +99,16 @@ export default function NearbyPage() {
                 <Search size={18} />
               </button>
             </form>
+            {what.trim() && (
+              <a
+                href={tiktokSearchUrl(what.trim(), loc ? null : area.trim() || null)}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 inline-block text-sm font-semibold text-tomato-ink underline underline-offset-4"
+              >
+                {t.nearby.viralLink(what.trim())}
+              </a>
+            )}
             <div className="mt-4 flex flex-wrap gap-2">
               {t.nearby.quick.map((q) => (
                 <a key={q} href={mapsSearchUrl(q, near)} target="_blank" rel="noreferrer" className="chip !min-h-9">

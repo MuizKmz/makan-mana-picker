@@ -13,6 +13,7 @@ export function Navbar() {
     { to: "/", label: t.nav.home, end: true },
     { to: "/cari", label: t.nav.discover, end: false },
     { to: "/dekat", label: t.nav.nearby, end: false },
+    { to: "/viral", label: t.nav.viral, end: false },
     { to: "/tentang", label: t.nav.about, end: false },
   ];
 
