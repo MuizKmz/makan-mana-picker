@@ -1,4 +1,4 @@
-import { envFromProcess, handleFeedback } from "./_lib/feedback";
+import { envFromProcess, handleFeedback } from "./_lib/feedback.js";
 
 /** POST /api/feedback: the in-app "Add a dish" and "Send feedback" forms. Creates a GitHub issue. */
 export async function POST(request: Request): Promise<Response> {
