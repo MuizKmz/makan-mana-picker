@@ -68,3 +68,18 @@ describe("handleFeedback", () => {
     expect(rateLimited("ip-e")).toBe(true);
   });
 });
+
+describe("viral shop submissions", () => {
+  const shop = { kind: "shop", title: "Nasi Lemak Wanjo", origin: "Kampung Baru, KL", link: "https://www.tiktok.com/@someone/video/1", startedAt: old };
+  it("needs the area and a link to a social media post", () => {
+    expect(check({ ...shop, origin: "" })).toMatchObject({ ok: false, error: "origin" });
+    expect(check({ ...shop, link: "https://example.com/post" })).toMatchObject({ ok: false, error: "link" });
+    expect(check({ ...shop, link: "http://www.tiktok.com/x" })).toMatchObject({ ok: false, error: "link" });
+  });
+  it("files a viral-shop issue with the post link", () => {
+    const issue = toIssue(ok(shop));
+    expect(issue.title).toBe("Viral shop: Nasi Lemak Wanjo (Kampung Baru, KL)");
+    expect(issue.body).toContain("**Post:** https://www.tiktok.com/@someone/video/1");
+    expect(issue.labels).toEqual(["from-app", "viral-shop"]);
+  });
+});

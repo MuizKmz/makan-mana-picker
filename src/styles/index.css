@@ -396,6 +396,25 @@ html.dark .note-error { background: rgb(240 68 56 / 0.12); border-color: rgb(240
       linear-gradient(160deg, var(--mesh-base) 0%, var(--mesh-deep) 100%);
   }
 
+  /* Button on a mesh tile: see-through white, like the icon badges. */
+  .btn-glass {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--radius-control);
+    background: rgb(255 255 255 / 0.16);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 500;
+    backdrop-filter: blur(6px);
+    transition: background-color 0.14s, transform 0.1s;
+  }
+  .btn-glass:hover { background: rgb(255 255 255 / 0.26); }
+  .btn-glass:active { transform: scale(0.98); }
+
   /* Round see-through badge for an icon on a mesh tile. */
   .mesh-badge {
     display: grid;
@@ -422,6 +441,13 @@ html.dark .note-error { background: rgb(240 68 56 / 0.12); border-color: rgb(240
       var(--color-card);
     box-shadow: var(--shadow-card);
     transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  /* Red bloom for Viral cards. */
+  .glow-red {
+    background:
+      radial-gradient(60% 90% at 50% 0%, rgb(240 68 56 / 0.08) 0%, transparent 70%),
+      var(--color-card);
   }
 
   /* ---------- Wheel ---------- */

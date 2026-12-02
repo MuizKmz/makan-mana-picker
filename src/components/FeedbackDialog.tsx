@@ -27,9 +27,10 @@ export function FeedbackDialog() {
   const panelRef = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
 
-  const [kind, setKind] = useState<Exclude<FeedbackKind, "dish">>("idea");
+  const [kind, setKind] = useState<Exclude<FeedbackKind, "dish" | "shop">>("idea");
   const [title, setTitle] = useState("");
   const [origin, setOrigin] = useState("");
+  const [link, setLink] = useState("");
   const [message, setMessage] = useState("");
   const [name, setName] = useState("");
   const [website, setWebsite] = useState("");
@@ -38,6 +39,8 @@ export function FeedbackDialog() {
   const [status, setStatus] = useState<Status>({ state: "idle" });
 
   const isDish = mode === "dish";
+  const isShop = mode === "shop";
+  const linkOk = /^https:\/\/([a-z0-9-]+\.)*(tiktok\.com|instagram\.com|youtube\.com|youtu\.be|facebook\.com|fb\.watch|threads\.net|x\.com|twitter\.com)(\/|$)/i.test(link.trim());
 
   // Reset the form each time it opens, and remember where focus was.
   useEffect(() => {
@@ -45,6 +48,7 @@ export function FeedbackDialog() {
     returnFocus.current = document.activeElement as HTMLElement | null;
     setTitle("");
     setOrigin("");
+    setLink("");
     setMessage("");
     setName("");
     setWebsite("");
@@ -79,7 +83,7 @@ export function FeedbackDialog() {
     }
   };
 
-  const required = isDish ? title.trim() : message.trim();
+  const required = isShop ? title.trim() && origin.trim() && linkOk : isDish ? title.trim() : message.trim();
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -89,10 +93,11 @@ export function FeedbackDialog() {
     }
     setStatus({ state: "sending" });
     const res = await sendFeedback({
-      kind: isDish ? "dish" : kind,
-      title: isDish ? title : "",
+      kind: isShop ? "shop" : isDish ? "dish" : kind,
+      title: isDish || isShop ? title : "",
       message,
-      origin: isDish ? origin : undefined,
+      origin: isDish || isShop ? origin : undefined,
+      link: isShop ? link.trim() : undefined,
       name,
       website,
       startedAt,
@@ -104,6 +109,7 @@ export function FeedbackDialog() {
   };
 
   const fallback = () => {
+    if (isShop) return githubFallbackUrl(`Viral shop: ${title} (${origin})`, [`Shop: ${title}`, `Area: ${origin}`, `Post: ${link}`, message].filter(Boolean).join("\n\n"));
     const issueTitle = isDish ? `Dish request: ${title}` : `${t.feedback.kinds[kind]}: ${message.split("\n")[0].slice(0, 60)}`;
     const body = isDish ? [`Dish: ${title}`, origin && `From: ${origin}`, message].filter(Boolean).join("\n\n") : message;
     return githubFallbackUrl(issueTitle, body);
@@ -134,8 +140,8 @@ export function FeedbackDialog() {
           >
             <div className="flex items-start justify-between gap-4 px-6 pt-6">
               <div>
-                <h2 id={titleId} className="text-[19px]">{isDish ? t.feedback.dishTitle : t.feedback.fbTitle}</h2>
-                {status.state !== "done" && <p className="mt-1 text-sm text-muted">{isDish ? t.feedback.dishSub : t.feedback.fbSub}</p>}
+                <h2 id={titleId} className="text-[19px]">{isShop ? t.feedback.shopTitle : isDish ? t.feedback.dishTitle : t.feedback.fbTitle}</h2>
+                {status.state !== "done" && <p className="mt-1 text-sm text-muted">{isShop ? t.feedback.shopSub : isDish ? t.feedback.dishSub : t.feedback.fbSub}</p>}
               </div>
               <button type="button" onClick={onClose} aria-label={t.feedback.close} className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-input-line text-subtle hover:bg-cream hover:text-ink">
                 <X size={17} />
@@ -164,7 +170,28 @@ export function FeedbackDialog() {
             ) : (
               <form onSubmit={submit} noValidate>
                 <div className="space-y-4 px-6 pb-5 pt-5">
-                  {isDish ? (
+                  {isShop ? (
+                    <>
+                      <Field label={t.feedback.shopName} error={missing && !title.trim() ? t.feedback.errRequired : null}>
+                        {(id, describedBy) => (
+                          <input id={id} aria-describedby={describedBy} aria-invalid={missing && !title.trim()} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} placeholder={t.feedback.shopNamePh} className={`${FIELD} h-11`} autoComplete="off" required />
+                        )}
+                      </Field>
+                      <Field label={t.feedback.shopArea} error={missing && !origin.trim() ? t.feedback.errRequired : null}>
+                        {(id, describedBy) => (
+                          <input id={id} aria-describedby={describedBy} aria-invalid={missing && !origin.trim()} value={origin} onChange={(e) => setOrigin(e.target.value)} maxLength={80} placeholder={t.feedback.shopAreaPh} className={`${FIELD} h-11`} autoComplete="off" required />
+                        )}
+                      </Field>
+                      <Field label={t.feedback.shopLink} error={missing && !linkOk ? t.feedback.errLink : null}>
+                        {(id, describedBy) => (
+                          <input id={id} type="url" inputMode="url" aria-describedby={describedBy} aria-invalid={missing && !linkOk} value={link} onChange={(e) => setLink(e.target.value)} maxLength={300} placeholder="https://www.tiktok.com/@…" className={`${FIELD} h-11`} autoComplete="off" required />
+                        )}
+                      </Field>
+                      <Field label={t.feedback.shopWhat}>
+                        {(id) => <textarea id={id} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={2000} rows={3} placeholder={t.feedback.shopWhatPh} className={`${FIELD} resize-y py-2.5`} />}
+                      </Field>
+                    </>
+                  ) : isDish ? (
                     <>
                       <Field label={t.feedback.dishName} error={missing && !title.trim() ? t.feedback.errRequired : null}>
                         {(id, describedBy) => (

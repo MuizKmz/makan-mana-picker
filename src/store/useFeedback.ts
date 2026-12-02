@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-export type FeedbackMode = "dish" | "feedback";
+export type FeedbackMode = "dish" | "shop" | "feedback";
 
 interface FeedbackState {
   mode: FeedbackMode | null;

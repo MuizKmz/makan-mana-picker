@@ -65,7 +65,8 @@ export function SmartSearch({ initial = "", size = "lg", onSearch, showChips = t
       </form>
 
       {showChips && (
-        <div className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+        <div className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1 [mask-image:linear-gradient(to_right,black_82%,transparent)] [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:[mask-image:none]">
+          {/* Phones: one row that scrolls, fading at the right edge so it's clear there's more. Wider screens: all chips wrap into view. */}
           {t.search.chips[mealTimeForHour(new Date().getHours())].map((chip) => (
             <button
               key={chip}

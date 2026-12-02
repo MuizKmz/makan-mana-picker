@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { motion } from "motion/react";
-import { Flame, GitPullRequest, Hash, MapPin, Play, TriangleAlert } from "lucide-react";
+import { Flame, Hash, MapPin, Play, Plus, TriangleAlert } from "lucide-react";
+import { useFeedback } from "../store/useFeedback";
 import { Page } from "../layouts/Page";
 import { viralService } from "../services/viralService";
 import { foodService } from "../services/foodService";
@@ -10,7 +11,6 @@ import { MY_STATES, type MyState, type ViralShop } from "../types/viral";
 import { rise, stagger } from "../animations/variants";
 import { useLang, useT } from "../i18n";
 
-const ADD_URL = "https://github.com/MuizKmz/makan-mana-picker/blob/main/CONTRIBUTING.md#add-a-viral-shop";
 
 function ShopCard({ shop }: { shop: ViralShop }) {
   const t = useT();
@@ -70,6 +70,7 @@ function ShopCard({ shop }: { shop: ViralShop }) {
 
 export default function ViralPage() {
   const t = useT();
+  const openFeedback = useFeedback((s) => s.open);
   const all = viralService.all();
   const [state, setState] = useState<MyState | "all">("all");
 
@@ -89,18 +90,26 @@ export default function ViralPage() {
         </div>
 
         {/* Live link-outs: always current, even when our list is empty. */}
-        <div className="glow-card mt-8 p-5 sm:p-6">
-          <h2 className="text-xl font-semibold">{t.viral.watchNow}</h2>
-          <p className="mt-1 text-sm text-muted">{t.viral.watchSub}</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <a href={tiktokSearchUrl("kedai makan", searchArea)} target="_blank" rel="noreferrer" className="btn-primary">
-              <Play size={17} /> {t.viral.tiktok}: {searchArea}
+        {/* Live link-outs in the Viral module colour (red mesh, like its Home tile). */}
+        <div className="mesh mesh-red mesh-wide mt-8 rounded-tile p-6 shadow-card sm:p-7">
+          <div className="flex items-start gap-4">
+            <span className="mesh-badge hidden h-11 w-11 shrink-0 sm:grid" aria-hidden="true">
+              <Flame size={20} />
+            </span>
+            <div className="min-w-0">
+              <h2 className="text-xl sm:text-2xl">{t.viral.watchNow}</h2>
+              <p className="mt-1 max-w-xl text-sm text-white/80">{t.viral.watchSub}</p>
+            </div>
+          </div>
+          <div className="mt-5 flex flex-wrap gap-2 sm:pl-15">
+            <a href={tiktokSearchUrl("kedai makan", searchArea)} target="_blank" rel="noreferrer" className="btn-glass">
+              <Play size={16} /> {t.viral.tiktok}: {searchArea}
             </a>
-            <a href={instagramTagUrl("makananviral")} target="_blank" rel="noreferrer" className="btn-ghost">
-              <Hash size={17} /> {t.viral.instagram}
+            <a href={instagramTagUrl("makananviral")} target="_blank" rel="noreferrer" className="btn-glass">
+              <Hash size={16} /> {t.viral.instagram}
             </a>
-            <a href={viralMapsUrl("kedai makan", searchArea)} target="_blank" rel="noreferrer" className="btn-ghost">
-              <MapPin size={17} /> {t.viral.maps}
+            <a href={viralMapsUrl("kedai makan", searchArea)} target="_blank" rel="noreferrer" className="btn-glass">
+              <MapPin size={16} /> {t.viral.maps}
             </a>
           </div>
         </div>
@@ -122,13 +131,15 @@ export default function ViralPage() {
         )}
 
         {shops.length === 0 ? (
-          <div className="mt-8 rounded-card border border-dashed border-input-strong bg-card p-10 text-center">
-            <Flame size={32} className="mx-auto text-tomato" />
-            <p className="mt-3 text-lg font-bold">{state === "all" ? t.viral.emptyTitle : t.viral.emptyStateTitle(state)}</p>
+          <div className="glow-card glow-red mt-6 border-dashed border-input-strong px-6 py-10 text-center sm:py-12">
+            <span className="mesh mesh-red mx-auto grid h-14 w-14 place-items-center rounded-full shadow-btn" aria-hidden="true">
+              <Flame size={24} />
+            </span>
+            <p className="mt-4 font-display text-lg font-semibold">{state === "all" ? t.viral.emptyTitle : t.viral.emptyStateTitle(state)}</p>
             <p className="mx-auto mt-1 max-w-lg text-muted">{t.viral.emptyBody}</p>
-            <a href={ADD_URL} target="_blank" rel="noreferrer" className="btn-primary mt-5">
-              <GitPullRequest size={18} /> {t.viral.add}
-            </a>
+            <button type="button" onClick={() => openFeedback("shop")} className="btn-primary mt-5">
+              <Plus size={18} /> {t.viral.add}
+            </button>
           </div>
         ) : (
           <>
@@ -143,9 +154,9 @@ export default function ViralPage() {
                 <ShopCard key={s.id} shop={s} />
               ))}
             </motion.div>
-            <a href={ADD_URL} target="_blank" rel="noreferrer" className="btn-ghost mt-8">
-              <GitPullRequest size={18} /> {t.viral.add}
-            </a>
+            <button type="button" onClick={() => openFeedback("shop")} className="btn-ghost mt-8">
+              <Plus size={18} /> {t.viral.add}
+            </button>
           </>
         )}
 

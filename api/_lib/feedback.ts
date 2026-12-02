@@ -5,15 +5,17 @@
 
 declare const process: { env: Record<string, string | undefined> };
 
-export type FeedbackKind = "dish" | "idea" | "bug" | "other";
+export type FeedbackKind = "dish" | "shop" | "idea" | "bug" | "other";
 
 export interface FeedbackInput {
   kind: FeedbackKind;
   /** Dish name (dish) or short summary (others). */
   title: string;
   message: string;
-  /** Where the dish is from, for dish requests. */
+  /** Where the dish is from (dish), or the shop's area and state (shop). */
   origin?: string;
+  /** Link to the original social media post (viral shops). */
+  link?: string;
   /** Optional nickname shown in the issue. */
   name?: string;
   /** Honeypot: real people never fill this hidden field. */
@@ -36,7 +38,19 @@ export interface Result {
   body: { ok: boolean; url?: string; dryRun?: boolean; error?: string };
 }
 
-const KINDS: FeedbackKind[] = ["dish", "idea", "bug", "other"];
+const KINDS: FeedbackKind[] = ["dish", "shop", "idea", "bug", "other"];
+/** Same hosts the data validator accepts for a viral shop's source. */
+const SOURCE_HOSTS = ["tiktok.com", "instagram.com", "youtube.com", "youtu.be", "facebook.com", "fb.watch", "threads.net", "x.com", "twitter.com"];
+
+export function isSocialLink(url: string): boolean {
+  try {
+    const u = new URL(url);
+    const host = u.hostname.replace(/^(www|m|vm)\./, "");
+    return u.protocol === "https:" && SOURCE_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
+  } catch {
+    return false;
+  }
+}
 const LIMITS = { title: 80, message: 2000, origin: 80, name: 40 };
 const MIN_FILL_MS = 2500;
 const WINDOW_MS = 10 * 60 * 1000;
@@ -70,7 +84,7 @@ function clean(value: unknown, max: number): string {
 
 const quote = (text: string) => text.split("\n").map((line) => `> ${line}`).join("\n");
 
-export type Checked = { ok: true; value: Required<Pick<FeedbackInput, "kind" | "title" | "message">> & Pick<FeedbackInput, "origin" | "name" | "lang" | "page"> } | { ok: false; error: string; silent?: boolean };
+export type Checked = { ok: true; value: Required<Pick<FeedbackInput, "kind" | "title" | "message">> & Pick<FeedbackInput, "origin" | "link" | "name" | "lang" | "page"> } | { ok: false; error: string; silent?: boolean };
 
 /** Validates and tidies the form. "silent" means a bot: answer OK but create nothing. */
 export function check(raw: unknown, now = Date.now()): Checked {
@@ -81,15 +95,20 @@ export function check(raw: unknown, now = Date.now()): Checked {
   if (!kind) return { ok: false, error: "kind" };
   const title = clean(input.title, LIMITS.title);
   const message = clean(input.message, LIMITS.message);
-  if (kind === "dish" && title.length < 2) return { ok: false, error: "title" };
-  if (kind !== "dish" && message.length < 5) return { ok: false, error: "message" };
+  const origin = clean(input.origin, LIMITS.origin);
+  const link = typeof input.link === "string" ? input.link.trim().slice(0, 300) : "";
+  if ((kind === "dish" || kind === "shop") && title.length < 2) return { ok: false, error: "title" };
+  if (kind === "shop" && origin.length < 2) return { ok: false, error: "origin" };
+  if (kind === "shop" && !isSocialLink(link)) return { ok: false, error: "link" };
+  if (kind !== "dish" && kind !== "shop" && message.length < 5) return { ok: false, error: "message" };
   return {
     ok: true,
     value: {
       kind,
       title: title || message.split("\n")[0].slice(0, 60),
       message,
-      origin: clean(input.origin, LIMITS.origin) || undefined,
+      origin: origin || undefined,
+      link: kind === "shop" ? link : undefined,
       name: clean(input.name, LIMITS.name) || undefined,
       lang: input.lang === "en" ? "en" : "ms",
       page: clean(input.page, 80) || undefined,
@@ -97,8 +116,8 @@ export function check(raw: unknown, now = Date.now()): Checked {
   };
 }
 
-const PREFIX: Record<FeedbackKind, string> = { dish: "Dish request", idea: "Idea", bug: "Problem", other: "Feedback" };
-const LABEL: Record<FeedbackKind, string> = { dish: "dish-request", idea: "idea", bug: "bug", other: "feedback" };
+const PREFIX: Record<FeedbackKind, string> = { dish: "Dish request", shop: "Viral shop", idea: "Idea", bug: "Problem", other: "Feedback" };
+const LABEL: Record<FeedbackKind, string> = { dish: "dish-request", shop: "viral-shop", idea: "idea", bug: "bug", other: "feedback" };
 
 export function toIssue(v: Extract<Checked, { ok: true }>["value"]) {
   const lines: string[] = [];
@@ -106,6 +125,10 @@ export function toIssue(v: Extract<Checked, { ok: true }>["value"]) {
     lines.push(`**Dish:** ${v.title}`);
     if (v.origin) lines.push(`**From:** ${v.origin}`);
     if (v.message) lines.push("", "**What it is:**", quote(v.message));
+  } else if (v.kind === "shop") {
+    lines.push(`**Shop:** ${v.title}`, `**Area:** ${v.origin}`, `**Post:** ${v.link}`);
+    if (v.message) lines.push("", "**What to order / why it's viral:**", quote(v.message));
+    lines.push("", "Before adding to `src/data/viral-shops.json`: open the post, check the shop is real and still open, then run `npm run validate`.");
   } else {
     lines.push(quote(v.message));
   }
@@ -116,7 +139,7 @@ export function toIssue(v: Extract<Checked, { ok: true }>["value"]) {
     "Not checked by a person yet."
   );
   return {
-    title: `${PREFIX[v.kind]}: ${v.title}`.slice(0, 120),
+    title: `${PREFIX[v.kind]}: ${v.title}${v.kind === "shop" && v.origin ? ` (${v.origin})` : ""}`.slice(0, 120),
     body: lines.join("\n"),
     labels: ["from-app", LABEL[v.kind]],
   };

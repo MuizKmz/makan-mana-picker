@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { GitPullRequest } from "lucide-react";
 import { Logo } from "./Logo";
 import { useT } from "../i18n";
 import { useFeedback } from "../store/useFeedback";
@@ -32,8 +31,8 @@ export function Footer() {
             <li><Link className="hover:text-ink" to="/tentang">{t.footer.about}</Link></li>
             <li><button type="button" className="hover:text-ink" onClick={() => openFeedback("feedback")}>{t.footer.feedback}</button></li>
             <li>
-              <a className="inline-flex items-center gap-1.5 hover:text-ink" href={REPO} target="_blank" rel="noreferrer">
-                <GitPullRequest size={15} /> {t.footer.source}
+              <a className="hover:text-ink" href={REPO} target="_blank" rel="noreferrer">
+                {t.footer.source}
               </a>
             </li>
           </ul>
