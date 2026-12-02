@@ -130,7 +130,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Adding a dish is a one-file change.
 
 ## License
 
-MIT
+The code is under the [MIT License](LICENSE): you're free to use, change and share it.
+
+### Name and logo
+
+The MIT License covers the code only. The **Makan Mana?** name, the cowboy mascot and the logo files in `brand/` and `public/brand/` are not covered by it, and you may not use them for your own site, app or product. If you publish a copy or fork, give it your own name and logo so people don't mistake it for Makan Mana.
+
+You may still show the name and logo when you write about or link to this project.
 
 ## Translations
 

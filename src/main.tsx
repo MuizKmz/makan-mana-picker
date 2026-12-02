@@ -1,6 +1,7 @@
 import { StrictMode, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router";
+import { inject } from "@vercel/analytics";
 import "./styles/index.css";
 import { RootLayout } from "./layouts/RootLayout";
 import HomePage from "./pages/HomePage";
@@ -26,6 +27,9 @@ function Loading() {
     </div>
   );
 }
+
+// Vercel Web Analytics: cookie-free visit and page counts. Only sends data on Vercel deployments.
+inject();
 
 const withSuspense = (el: React.ReactNode) => <Suspense fallback={<Loading />}>{el}</Suspense>;
 
