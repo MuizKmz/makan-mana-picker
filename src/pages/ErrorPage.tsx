@@ -14,9 +14,9 @@ export default function ErrorPage() {
   return (
     <main className="container-page py-24 text-center">
       <p className="text-6xl" aria-hidden="true">🥢</p>
-      <h1 className="mt-4 text-3xl font-extrabold">{t.error.headline}</h1>
+      <h1 className="mt-4 text-2xl font-semibold">{t.error.headline}</h1>
       <p className="mt-2 text-muted">{t.error.body}</p>
-      <p className="mx-auto mt-4 max-w-md rounded-2xl bg-cream px-4 py-2 font-mono text-xs text-muted">{message}</p>
+      <p className="mx-auto mt-4 max-w-md rounded-card bg-cream px-4 py-2 font-mono text-xs text-muted">{message}</p>
       <div className="mt-6 flex justify-center gap-2">
         <button type="button" onClick={() => window.location.reload()} className="btn-ghost">{t.error.reload}</button>
         <Link to="/" className="btn-primary">{t.common.home}</Link>

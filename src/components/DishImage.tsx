@@ -42,7 +42,7 @@ function PlateTile({ dish }: { dish: Dish }) {
         style={{
           // Size from whichever side is shorter, so wide or tall tiles never clip the plate.
           width: "min(46cqw, 66cqh)",
-          boxShadow: `0 0 0 6px ${tone.rim}55, 0 14px 30px -14px rgba(36,33,31,0.45)`,
+          boxShadow: `0 0 0 6px ${tone.rim}55, 0 10px 24px -14px rgba(0,0,0,0.35)`,
         }}
       >
         <span className="leading-none drop-shadow-sm" style={{ fontSize: "min(24cqw, 34cqh)" }} aria-hidden="true">
@@ -65,17 +65,20 @@ export function DishImage({ dish, className = "", credit = false, eager = false 
   const [ownFailed, setOwnFailed] = useState(false);
   const useOwn = Boolean(dish.image) && !ownFailed;
   const { status, image } = useDishImage(useOwn || (!inView && !eager) ? null : dish.wiki);
-  const [loaded, setLoaded] = useState(false);
-  const [broken, setBroken] = useState(false);
+  // Which link finished loading, and how many Wikipedia links have failed (0: try 500px, 1: try the original, 2: give up).
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const [wikiFails, setWikiFails] = useState(0);
 
-  const src = useOwn ? dish.image : status === "ready" && image && !broken ? image.src : null;
+  const wikiSrc = image ? (wikiFails === 0 ? image.src : wikiFails === 1 && image.fallback !== image.src ? image.fallback : null) : null;
+  const src = useOwn ? dish.image : status === "ready" ? wikiSrc : null;
+  const loaded = src !== null && loadedSrc === src;
   const fromWiki = !useOwn && src !== null;
   const waiting = !useOwn && (inView || eager) && status === "loading";
 
   return (
     <div ref={ref} className={`relative overflow-hidden bg-cream [container-type:size] ${className}`}>
       {(!src || !loaded) && !waiting && <PlateTile dish={dish} />}
-      {waiting && <div className="absolute inset-0 animate-pulse bg-[#f6ebdc]" />}
+      {waiting && <div className="absolute inset-0 animate-pulse bg-cream" />}
 
       {src && (
         <img
@@ -84,9 +87,9 @@ export function DishImage({ dish, className = "", credit = false, eager = false 
           alt={dish.name}
           loading={eager ? "eager" : "lazy"}
           decoding="async"
-          onLoad={() => setLoaded(true)}
-          onError={() => (useOwn ? setOwnFailed(true) : setBroken(true))}
-          className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-500 group-hover:scale-105 ${
+          onLoad={() => setLoadedSrc(src)}
+          onError={() => (useOwn ? setOwnFailed(true) : setWikiFails((n) => n + 1))}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
             loaded ? "opacity-100" : "opacity-0"
           }`}
         />
@@ -97,7 +100,7 @@ export function DishImage({ dish, className = "", credit = false, eager = false 
           href={image.pageUrl}
           target="_blank"
           rel="noreferrer"
-          className="absolute bottom-2 right-2 rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm hover:bg-black/70"
+          className="absolute bottom-2 right-2 rounded-md bg-black/55 px-1.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm hover:bg-black/70"
         >
           {t.common.photoCredit}
         </a>

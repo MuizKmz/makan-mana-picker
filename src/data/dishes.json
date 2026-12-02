@@ -341,7 +341,7 @@
     "description": "Spaghetti dalam kuah ikan dan kerisik dengan ulam. Kebanggaan Johor.",
     "descriptionEn": "Spaghetti in fish and toasted coconut gravy with fresh herbs. Johor's pride.",
     "image": null,
-    "wiki": "Laksa_Johor"
+    "wiki": null
   },
   {
     "id": "mee-rebus",
@@ -1174,7 +1174,7 @@
     "description": "Milo sejuk pekat. Nak lagi gila, order Milo Dinosaur.",
     "descriptionEn": "Thick iced Milo. For extra, order a Milo Dinosaur.",
     "image": null,
-    "wiki": "Milo_(drink)"
+    "wiki": null
   },
   {
     "id": "kopi-o",
@@ -1193,7 +1193,7 @@
     "description": "Kopi hitam kopitiam yang pekat. Kawan baik roti bakar dan telur separuh masak.",
     "descriptionEn": "Strong black kopitiam coffee. Best friends with kaya toast and soft-boiled eggs.",
     "image": null,
-    "wiki": "Kopi"
+    "wiki": null
   },
   {
     "id": "air-bandung",

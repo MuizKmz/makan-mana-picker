@@ -2,38 +2,7 @@ import { useEffect, useRef } from "react";
 import { motion, useAnimate, useReducedMotion } from "motion/react";
 import type { Dish } from "../types/food";
 import { useT } from "../i18n";
-
-const SEGMENT_COLOURS = [
-  // Every pair passes WCAG AA (4.5:1) for the small bold labels.
-  { fill: "#F97336", text: "#24211F" },
-  { fill: "#FFF8EF", text: "#24211F" },
-  { fill: "#EF5350", text: "#24211F" },
-  { fill: "#FFE7CF", text: "#24211F" },
-  { fill: "#4F7A3B", text: "#FFFFFF" },
-  { fill: "#FFF8EF", text: "#24211F" },
-  { fill: "#E85D24", text: "#24211F" },
-  { fill: "#FFE7CF", text: "#24211F" },
-];
-
-const SIZE = 400;
-const R = 190;
-const C = SIZE / 2;
-
-function polar(angleDeg: number, radius: number) {
-  const a = ((angleDeg - 90) * Math.PI) / 180;
-  return [C + radius * Math.cos(a), C + radius * Math.sin(a)];
-}
-
-function wedge(start: number, end: number) {
-  const [x1, y1] = polar(start, R);
-  const [x2, y2] = polar(end, R);
-  const large = end - start > 180 ? 1 : 0;
-  return `M ${C} ${C} L ${x1} ${y1} A ${R} ${R} 0 ${large} 1 ${x2} ${y2} Z`;
-}
-
-function shortName(name: string) {
-  return name.length > 13 ? `${name.slice(0, 12)}…` : name;
-}
+import { WheelFace } from "./WheelFace";
 
 interface Props {
   dishes: Dish[];
@@ -78,68 +47,40 @@ export function SpinWheel({ dishes, targetIndex, spinKey, onDone, onCenterClick,
 
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[26rem]">
-      {/* pointer */}
-      <svg viewBox="0 0 40 44" className="absolute left-1/2 top-[-6px] z-10 w-10 -translate-x-1/2 drop-shadow" aria-hidden="true">
-        <path d="M20 42 L4 8 Q20 -2 36 8 Z" fill="#24211F" />
-        <circle cx="20" cy="12" r="4" fill="#FFF8EF" />
+      {/* Soft floor shadow, so the wheel sits on the page. */}
+      <div aria-hidden="true" className="absolute inset-x-[12%] -bottom-3 h-8 rounded-[50%] bg-black/25 blur-xl" />
+
+      {/* Pointer: a glossy orange pin at the top. */}
+      <svg viewBox="0 0 48 60" className="absolute left-1/2 top-[-10px] z-10 w-11 -translate-x-1/2 drop-shadow-[0_4px_4px_rgba(0,0,0,0.35)]" aria-hidden="true">
+        <defs>
+          <linearGradient id="pin-fill" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#FFAD72" />
+            <stop offset="0.55" stopColor="#E85D24" />
+            <stop offset="1" stopColor="#973309" />
+          </linearGradient>
+        </defs>
+        <path d="M24 58 L7 22 A18 18 0 1 1 41 22 Z" fill="url(#pin-fill)" stroke="#5C1F06" strokeOpacity="0.5" strokeWidth="1" />
+        <circle cx="24" cy="18" r="7" fill="#FFF4E8" />
+        <circle cx="24" cy="18" r="3" fill="#C2410C" />
+        <path d="M13 12 A13 13 0 0 1 27 6" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="2.5" strokeLinecap="round" />
       </svg>
 
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="h-full w-full" role="img" aria-label={t.picker.wheelLabel}>
-        <circle cx={C} cy={C} r={R + 8} fill="#24211F" />
-        <g ref={scope} style={{ transformOrigin: "50% 50%", transformBox: "view-box" }}>
-          {dishes.length <= 1 ? (
-            <circle cx={C} cy={C} r={R} fill={SEGMENT_COLOURS[0].fill} />
-          ) : (
-            dishes.map((d, i) => {
-              const colour = SEGMENT_COLOURS[i % SEGMENT_COLOURS.length];
-              return <path key={d.id} d={wedge(i * seg, (i + 1) * seg)} fill={colour.fill} stroke="#24211F" strokeWidth="1.5" />;
-            })
-          )}
-          {dishes.map((d, i) => {
-            const colour = SEGMENT_COLOURS[i % SEGMENT_COLOURS.length];
-            const mid = (i + 0.5) * seg;
-            return (
-              <g key={`label-${d.id}`} transform={`rotate(${mid} ${C} ${C})`}>
-                <text
-                  x={C}
-                  y={C - R + 32}
-                  textAnchor="middle"
-                  fontSize="22"
-                  aria-hidden="true"
-                >
-                  {d.emoji}
-                </text>
-                <text
-                  x={C}
-                  y={C - R + 46}
-                  textAnchor={mid > 0 && mid < 180 ? "end" : "start"}
-                  dominantBaseline="middle"
-                  fontSize={12.5}
-                  fontWeight={700}
-                  fill={colour.text}
-                  transform={`rotate(${mid > 0 && mid < 180 ? -90 : 90} ${C} ${C - R + 46})`}
-                  fontFamily="Plus Jakarta Sans, system-ui, sans-serif"
-                >
-                  {shortName(d.name)}
-                </text>
-              </g>
-            );
-          })}
-          {/* rim studs */}
-          {Array.from({ length: 24 }).map((_, i) => {
-            const [x, y] = polar(i * 15, R + 4);
-            return <circle key={i} cx={x} cy={y} r="2.2" fill="#FFF8EF" opacity="0.85" />;
-          })}
-        </g>
-      </svg>
+      {/* The solid drop-shadow gives the wheel a visible edge (thickness) below the face. */}
+      <WheelFace
+        slices={dishes.map((d) => ({ key: d.id, emoji: d.emoji, name: d.name }))}
+        turnRef={scope}
+        busy={Boolean(disabled) && spinKey > 0}
+        label={t.picker.wheelLabel}
+        className="relative h-full w-full [filter:drop-shadow(0_7px_0_#2A1206)_drop-shadow(0_18px_22px_rgba(0,0,0,0.22))]"
+      />
 
       <motion.button
         type="button"
         onClick={onCenterClick}
         disabled={disabled}
         whileHover={disabled ? undefined : { scale: 1.05 }}
-        whileTap={disabled ? undefined : { scale: 0.94 }}
-        className="absolute left-1/2 top-1/2 grid h-[24%] w-[24%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-4 border-ink bg-white text-sm font-extrabold text-ink shadow-lift disabled:cursor-wait sm:text-base"
+        whileTap={disabled ? undefined : { scale: 0.94, y: 2 }}
+        className="wheel-hub absolute left-1/2 top-1/2 grid h-[23%] w-[23%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full font-display text-sm font-semibold text-brand-active disabled:cursor-wait sm:text-base"
       >
         {disabled ? "…" : t.picker.center}
       </motion.button>

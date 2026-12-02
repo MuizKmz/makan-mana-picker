@@ -15,11 +15,12 @@ interface LangState {
   toggle: () => void;
 }
 
-/** Default to Malay, unless the browser is clearly set to English only. */
+/**
+ * Bahasa Malaysia first: every new visitor starts in BM, whatever the browser language.
+ * The BM/EN switch is always in the top bar, and the choice is remembered.
+ */
 function detect(): Lang {
-  if (typeof navigator === "undefined") return "ms";
-  const langs = navigator.languages ?? [navigator.language];
-  return langs.some((l) => l.toLowerCase().startsWith("ms")) ? "ms" : langs[0]?.toLowerCase().startsWith("en") ? "en" : "ms";
+  return "ms";
 }
 
 export const useLang = create<LangState>()(

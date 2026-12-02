@@ -73,7 +73,7 @@ export default function PickerPage() {
         particleCount: 90,
         spread: 70,
         origin: { y: 0.45 },
-        colors: ["#F97336", "#EF5350", "#6D9255", "#FFF8EF", "#E85D24"],
+        colors: ["#F97336", "#EF5350", "#6D9255", "#FDEBDD", "#C2410C"],
         disableForReducedMotion: true,
       });
     }
@@ -93,7 +93,7 @@ export default function PickerPage() {
     <Page title={t.picker.title}>
       <section className="container-page pt-8 md:pt-12">
         <div className="max-w-2xl">
-          <h1 className="text-4xl font-extrabold sm:text-5xl">{t.picker.headline}</h1>
+          <h1 className="text-3xl font-semibold sm:text-4xl">{t.picker.headline}</h1>
           <p className="mt-3 text-lg text-muted">
             {t.picker.sub}
           </p>
@@ -154,7 +154,7 @@ export default function PickerPage() {
 
             <motion.div
               id="picker-filters"
-              className={`${showFilters ? "block" : "hidden"} rounded-card border border-line bg-white p-5 lg:block`}
+              className={`${showFilters ? "block" : "hidden"} card p-5 lg:block`}
             >
               <FilterPanel filters={filters} onChange={updateFilters} />
             </motion.div>

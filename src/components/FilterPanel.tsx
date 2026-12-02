@@ -11,7 +11,7 @@ interface Props {
 function Group({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div role="group" aria-label={label}>
-      <p className="mb-2 text-sm font-bold">{label}</p>
+      <p className="mb-2 text-sm font-medium">{label}</p>
       <div className="flex flex-wrap gap-2">{children}</div>
     </div>
   );
@@ -104,12 +104,12 @@ export function FilterPanel({ filters, onChange, showCuisines = true }: Props) {
         ))}
       </Group>
 
-      <label className="flex cursor-pointer items-center gap-3 text-sm font-semibold">
+      <label className="flex cursor-pointer items-center gap-3 text-sm font-medium">
         <input
           type="checkbox"
           checked={filters.halalOnly}
           onChange={(e) => set({ halalOnly: e.target.checked })}
-          className="h-5 w-5 accent-[#F97336]"
+          className="h-5 w-5 accent-brand"
         />
         {t.filters.halalOnly}
       </label>

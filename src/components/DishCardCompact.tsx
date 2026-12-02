@@ -14,14 +14,14 @@ export function DishCardCompact({ dish }: { dish: Dish }) {
     <motion.article variants={rise} className="group relative">
       <Link
         to={`/makanan/${dish.id}`}
-        className="flex items-center gap-3 rounded-2xl border border-line bg-white p-2.5 pr-16 transition-colors hover:border-[#e2d3c0]"
+        className="flex items-center gap-3 card p-2 pr-16 transition-colors hover:border-input-strong"
       >
-        <DishImage dish={dish} className="h-16 w-16 shrink-0 rounded-xl" />
+        <DishImage dish={dish} className="h-14 w-14 shrink-0 rounded-lg" />
         <div className="min-w-0">
-          <h3 className="truncate font-bold">{dish.name}</h3>
+          <h3 className="truncate text-[15px]">{dish.name}</h3>
           <p className="truncate text-sm text-muted">
             {t.cuisine[dish.cuisine]} · {priceText(dish, t)}
-            {dish.spicy && <span className="font-semibold text-tomato-ink"> · {t.common.spicy}</span>}
+            {dish.spicy && <span className="font-medium text-tomato-ink"> · {t.common.spicy}</span>}
           </p>
         </div>
       </Link>

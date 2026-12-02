@@ -154,3 +154,50 @@ describe("bilingual", () => {
     expect(filterDishes(dishes, { query: "english" })).toHaveLength(3);
   });
 });
+
+import { wheelLines } from "../src/lib/wheel";
+
+describe("wheelLines", () => {
+  it("keeps short names on one line", () => {
+    expect(wheelLines("Nasi Lemak")).toEqual(["Nasi Lemak"]);
+  });
+  it("splits long names into two balanced lines", () => {
+    expect(wheelLines("Taiwanese Beef Noodles")).toEqual(["Taiwanese", "Beef Noodles"]);
+  });
+  it("drops text in brackets", () => {
+    expect(wheelLines("Ais Kacang (ABC)")).toEqual(["Ais Kacang"]);
+  });
+});
+
+import { matchDishes } from "../src/components/CommandPalette";
+import { foodService } from "../src/services/foodService";
+
+describe("matchDishes (search popup)", () => {
+  const cuisine = (d: { cuisine: string }) => d.cuisine;
+  it("puts names that start with the query first", () => {
+    const hits = matchDishes(foodService.all(), "nasi", cuisine);
+    expect(hits.length).toBeGreaterThan(0);
+    expect(hits.every((d) => d.name.toLowerCase().startsWith("nasi"))).toBe(true);
+  });
+  it("finds words inside the name", () => {
+    expect(matchDishes(foodService.all(), "lemak", cuisine).map((d) => d.id)).toContain("nasi-lemak");
+  });
+  it("returns nothing for an empty query", () => {
+    expect(matchDishes(foodService.all(), "  ", cuisine)).toEqual([]);
+  });
+});
+
+describe("search chips", () => {
+  // Every suggestion under the search box must find dishes, in both languages and at every time of day.
+  for (const dict of [ms, en]) {
+    for (const [meal, chips] of Object.entries(dict.search.chips)) {
+      for (const chip of chips) {
+        it(`${dict.htmlLang} ${meal}: "${chip}" finds dishes`, () => {
+          const parsed = parseSearch(chip);
+          const hits = filterDishes(foodService.all(), { ...parsed.filters, query: parsed.rest });
+          expect(hits.length).toBeGreaterThan(0);
+        });
+      }
+    }
+  }
+});
