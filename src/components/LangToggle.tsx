@@ -13,7 +13,7 @@ export function LangToggle({ className = "" }: { className?: string }) {
   const t = useT();
 
   return (
-    <div role="group" aria-label={t.nav.switchTo} className={`flex h-10 items-center rounded-full bg-cream p-1 ${className}`}>
+    <div role="group" aria-label={t.nav.switchTo} className={`flex h-9 items-center rounded-control bg-cream p-[3px] ${className}`}>
       {OPTIONS.map((o) => {
         const active = lang === o.value;
         return (
@@ -23,13 +23,13 @@ export function LangToggle({ className = "" }: { className?: string }) {
             onClick={() => setLang(o.value)}
             aria-pressed={active}
             lang={o.value}
-            className={`relative h-8 min-w-9 rounded-full px-2.5 text-xs font-extrabold transition-colors ${active ? "text-white" : "text-muted hover:text-ink"}`}
+            className={`relative h-full min-w-9 rounded-lg px-2.5 text-xs font-medium transition-colors ${active ? "text-ink" : "text-subtle hover:text-ink"}`}
           >
             {active && (
               <motion.span
                 layoutId="lang-pill"
-                className="absolute inset-0 rounded-full bg-ink"
-                transition={{ type: "spring", stiffness: 500, damping: 34 }}
+                className="absolute inset-0 rounded-lg bg-card shadow-raise"
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               />
             )}
             <span className="relative">{o.label}</span>

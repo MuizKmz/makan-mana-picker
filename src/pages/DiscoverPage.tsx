@@ -81,7 +81,7 @@ export default function DiscoverPage() {
   return (
     <Page title={t.discover.title}>
       <section className="container-page pt-8 md:pt-12">
-        <h1 className="text-4xl font-extrabold sm:text-5xl">{t.discover.headline}</h1>
+        <h1 className="text-3xl font-semibold sm:text-4xl">{t.discover.headline}</h1>
         <p className="mt-2 text-muted">{t.discover.sub}</p>
         <div className="mt-6 max-w-2xl">
           <SmartSearch key={q} initial={q} size="md" onSearch={(text) => setParams({ q: text })} />
@@ -89,11 +89,11 @@ export default function DiscoverPage() {
 
         {start.understood.length > 0 && (
           <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-orange-ink">
+            <span className="inline-flex items-center gap-1.5 font-medium text-muted">
               <Sparkles size={15} /> {t.discover.understood}
             </span>
             {start.understood.map((u, i) => (
-              <span key={i} className="rounded-full bg-cream px-3 py-1 font-semibold">
+              <span key={i} className="rounded-full border border-brand-line bg-brand-light px-2.5 py-0.5 text-[13px] font-medium text-brand-active">
                 {describe(u, t)}
               </span>
             ))}
@@ -140,7 +140,7 @@ export default function DiscoverPage() {
                 </motion.div>
               </div>
             ) : results.length === 0 ? (
-              <div className="mt-4 rounded-card border border-dashed border-line p-10 text-center">
+              <div className="mt-4 rounded-card border border-dashed border-input-strong bg-card p-10 text-center">
                 <p className="text-lg font-bold">{t.discover.emptyTitle}</p>
                 <p className="mt-1 text-muted">{t.discover.emptyBody}</p>
                 <div className="mt-5 flex flex-wrap justify-center gap-2">

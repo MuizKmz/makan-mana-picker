@@ -19,24 +19,22 @@ function ShopCard({ shop }: { shop: ViralShop }) {
   const note = lang === "en" ? shop.noteEn ?? shop.note : shop.note ?? shop.noteEn;
 
   return (
-    <motion.article variants={rise} className="flex h-full flex-col rounded-card border border-line bg-white p-5">
+    <motion.article variants={rise} className="flex h-full flex-col card p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-lg font-extrabold leading-tight">{shop.name}</h3>
+          <h3 className="text-[17px] leading-tight">{shop.name}</h3>
           <p className="mt-0.5 text-sm text-muted">
             {shop.area}, {shop.state}
           </p>
         </div>
         {stale ? (
-          <span className="shrink-0 rounded-full bg-cream px-2.5 py-1 text-xs font-semibold text-muted">{t.viral.stale}</span>
+          <span className="tag shrink-0">{t.viral.stale}</span>
         ) : (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-tomato/10 px-2.5 py-1 text-xs font-semibold text-tomato-ink">
-            <Flame size={13} /> {t.nav.viral}
-          </span>
+          <span className="tag tag-hot shrink-0">{t.nav.viral}</span>
         )}
       </div>
 
-      {note && <p className="mt-3 text-sm text-ink/85">{note}</p>}
+      {note && <p className="mt-3 text-sm text-ink-soft">{note}</p>}
 
       {shop.dishes.length > 0 && (
         <div className="mt-3">
@@ -46,7 +44,7 @@ function ShopCard({ shop }: { shop: ViralShop }) {
               const dish = foodService.get(id);
               if (!dish) return null;
               return (
-                <Link key={id} to={`/makanan/${id}`} className="rounded-full bg-cream px-2.5 py-1 text-xs font-semibold hover:bg-[#ffeedd]">
+                <Link key={id} to={`/makanan/${id}`} className="rounded-full border border-line bg-card px-2.5 py-1 text-xs font-medium hover:border-input-strong">
                   {dish.emoji} {dish.name}
                 </Link>
               );
@@ -84,24 +82,24 @@ export default function ViralPage() {
     <Page title={t.viral.title}>
       <section className="container-page pt-8 md:pt-12">
         <div className="max-w-2xl">
-          <h1 className="inline-flex items-center gap-3 text-4xl font-extrabold sm:text-5xl">
-            {t.viral.headline} <Flame className="text-tomato" size={40} aria-hidden="true" />
+          <h1 className="inline-flex items-center gap-3 text-3xl font-semibold sm:text-4xl">
+            {t.viral.headline} <Flame className="text-tomato" size={30} aria-hidden="true" />
           </h1>
           <p className="mt-3 text-lg text-muted">{t.viral.sub}</p>
         </div>
 
         {/* Live link-outs: always current, even when our list is empty. */}
-        <div className="mt-8 rounded-card bg-ink p-6 text-white sm:p-8">
-          <h2 className="text-xl font-extrabold">{t.viral.watchNow}</h2>
-          <p className="mt-1 text-sm text-white/75">{t.viral.watchSub}</p>
+        <div className="glow-card mt-8 p-5 sm:p-6">
+          <h2 className="text-xl font-semibold">{t.viral.watchNow}</h2>
+          <p className="mt-1 text-sm text-muted">{t.viral.watchSub}</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <a href={tiktokSearchUrl("kedai makan", searchArea)} target="_blank" rel="noreferrer" className="btn-primary !min-h-11">
+            <a href={tiktokSearchUrl("kedai makan", searchArea)} target="_blank" rel="noreferrer" className="btn-primary">
               <Play size={17} /> {t.viral.tiktok}: {searchArea}
             </a>
-            <a href={instagramTagUrl("makananviral")} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 font-bold hover:bg-white/20">
+            <a href={instagramTagUrl("makananviral")} target="_blank" rel="noreferrer" className="btn-ghost">
               <Hash size={17} /> {t.viral.instagram}
             </a>
-            <a href={viralMapsUrl("kedai makan", searchArea)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 font-bold hover:bg-white/20">
+            <a href={viralMapsUrl("kedai makan", searchArea)} target="_blank" rel="noreferrer" className="btn-ghost">
               <MapPin size={17} /> {t.viral.maps}
             </a>
           </div>
@@ -109,7 +107,7 @@ export default function ViralPage() {
 
         {statesWithShops.length > 0 && (
           <div className="mt-8" role="group" aria-label={t.viral.state}>
-            <p className="mb-2 text-sm font-bold">{t.viral.state}</p>
+            <p className="mb-2 text-sm font-medium">{t.viral.state}</p>
             <div className="flex flex-wrap gap-2">
               <button type="button" className="chip" aria-pressed={state === "all"} onClick={() => setState("all")}>
                 {t.viral.allStates}
@@ -124,7 +122,7 @@ export default function ViralPage() {
         )}
 
         {shops.length === 0 ? (
-          <div className="mt-8 rounded-card border border-dashed border-line p-10 text-center">
+          <div className="mt-8 rounded-card border border-dashed border-input-strong bg-card p-10 text-center">
             <Flame size={32} className="mx-auto text-tomato" />
             <p className="mt-3 text-lg font-bold">{state === "all" ? t.viral.emptyTitle : t.viral.emptyStateTitle(state)}</p>
             <p className="mx-auto mt-1 max-w-lg text-muted">{t.viral.emptyBody}</p>

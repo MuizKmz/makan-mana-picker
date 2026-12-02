@@ -17,11 +17,11 @@ export default function FavouritesPage() {
   return (
     <Page title={t.favourites.title}>
       <section className="container-page pt-8 md:pt-12">
-        <h1 className="text-4xl font-extrabold sm:text-5xl">{t.favourites.headline}</h1>
+        <h1 className="text-3xl font-semibold sm:text-4xl">{t.favourites.headline}</h1>
         <p className="mt-2 text-muted">{t.favourites.sub}</p>
 
         {dishes.length === 0 ? (
-          <div className="mt-8 rounded-card border border-dashed border-line p-10 text-center">
+          <div className="mt-8 rounded-card border border-dashed border-input-strong bg-card p-10 text-center">
             <Heart size={32} className="mx-auto text-tomato" />
             <p className="mt-3 text-lg font-bold">{t.favourites.emptyTitle}</p>
             <p className="mt-1 text-muted">{t.favourites.emptyBody}</p>

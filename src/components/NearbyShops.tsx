@@ -114,8 +114,8 @@ export function NearbyShops({ dish }: { dish: Dish }) {
 
   return (
     <section className="container-page mt-16" aria-labelledby="nearby-shops">
-      <div className="rounded-card border border-line bg-white p-5 sm:p-6">
-        <h2 id="nearby-shops" className="text-2xl font-extrabold">
+      <div className="card p-5 sm:p-6">
+        <h2 id="nearby-shops" className="text-2xl font-semibold">
           {t.shops.title(cuisine)}
         </h2>
         <p className="mt-1 text-muted">{t.shops.sub}</p>
@@ -137,7 +137,7 @@ export function NearbyShops({ dish }: { dish: Dish }) {
             </button>
             <form onSubmit={searchArea} className="flex flex-1 gap-2">
               <div className="min-w-0 flex-1">
-                <label htmlFor="shops-area" className="block text-sm font-bold">
+                <label htmlFor="shops-area" className="block text-sm font-medium">
                   {t.shops.areaLabel}
                 </label>
                 <input
@@ -145,7 +145,7 @@ export function NearbyShops({ dish }: { dish: Dish }) {
                   value={area}
                   onChange={(e) => setArea(e.target.value)}
                   placeholder={t.shops.areaPlaceholder}
-                  className="mt-1.5 h-12 w-full rounded-2xl border-2 border-line bg-white px-4 font-medium focus:border-orange focus:outline-none"
+                  className="mt-1.5 h-11 w-full rounded-control border border-input-line bg-card px-3.5 shadow-card hover:border-input-strong focus:border-focus focus:outline-none"
                 />
               </div>
               <button type="submit" disabled={phase === "locating"} className="btn-ghost self-end px-4!" aria-label={t.shops.search}>
@@ -191,7 +191,7 @@ export function NearbyShops({ dish }: { dish: Dish }) {
               </div>
 
               {visible.length === 0 ? (
-                <div className="mt-4 rounded-2xl border border-dashed border-line p-6 text-center">
+                <div className="mt-4 rounded-card border border-dashed border-input-strong p-6 text-center">
                   <p className="font-semibold">{halalOnly && shops.length > 0 ? t.shops.emptyHalal : t.shops.empty(cuisine, km)}</p>
                   <div className="mt-4 flex flex-wrap justify-center gap-2">
                     {widerRadius && (
@@ -224,7 +224,7 @@ export function NearbyShops({ dish }: { dish: Dish }) {
                             </td>
                             <td className="whitespace-nowrap py-3 pr-3 font-semibold">{formatDistance(s.distanceKm)}</td>
                             <td className="py-3 pr-3">
-                              {s.halal === "yes" && <span className="rounded-full bg-avocado/15 px-2 py-0.5 text-xs font-bold text-avocado-deep">{t.shops.halalYes}</span>}
+                              {s.halal === "yes" && <span className="tag tag-ok">{t.shops.halalYes}</span>}
                               {s.halal === "no" && <span className="text-xs font-semibold text-tomato-ink">{t.shops.halalNo}</span>}
                               {s.halal === "unknown" && <span className="text-xs text-muted">{t.shops.unknown}</span>}
                             </td>
@@ -237,7 +237,7 @@ export function NearbyShops({ dish }: { dish: Dish }) {
                                 target="_blank"
                                 rel="noreferrer"
                                 aria-label={t.shops.directionsTo(s.name)}
-                                className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-xs font-bold hover:border-[#e2d3c0]"
+                                className="inline-flex h-8 items-center gap-1 rounded-control border border-input-line bg-card px-2.5 text-xs font-medium hover:border-input-strong hover:bg-hover"
                               >
                                 <Navigation size={13} /> {t.shops.colGo}
                               </a>

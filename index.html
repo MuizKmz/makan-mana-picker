@@ -5,18 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Makan Mana? Nak makan apa hari ni?</title>
     <meta name="description" content="Tak tahu nak makan apa? Putar roda, taip apa yang kau idam, dan Makan Mana pilihkan hidangan Malaysia ikut selera dan bajet." />
-    <meta name="theme-color" content="#F97336" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <!-- Apply the saved theme before the app starts, so the page never flashes in the wrong one (see src/lib/theme.ts). -->
+    <script>
+      try {
+        var saved = localStorage.getItem("makanmana:theme:v1");
+        var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (dark) {
+          document.documentElement.classList.add("dark");
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0C0C0F");
+        }
+      } catch (e) {}
+    </script>
+    <!-- Icons from the logo kit (brand/web). favicon.svg switches colour in dark mode by itself. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Makan Mana? Nak makan apa hari ni?" />
     <meta property="og:description" content="Putar roda dan biar Makan Mana pilihkan hidangan Malaysia untuk kau." />
     <meta property="og:locale" content="ms_MY" />
+    <meta property="og:image" content="/icon-512.png" />
     <meta name="twitter:card" content="summary" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Inter:wght@400..700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { ArrowUp, Sparkles } from "lucide-react";
+import { ArrowUp, Search } from "lucide-react";
 import { useT } from "../i18n";
+import { mealTimeForHour } from "../lib/picker";
 
 interface Props {
   initial?: string;
@@ -33,11 +34,11 @@ export function SmartSearch({ initial = "", size = "lg", onSearch, showChips = t
           e.preventDefault();
           submit(q);
         }}
-        className={`flex items-center gap-2 rounded-full border-2 border-ink bg-white pl-4 pr-2 transition-shadow focus-within:shadow-[0_0_0_5px_rgba(249,115,54,0.2)] ${
-          big ? "h-16" : "h-14"
+        className={`flex items-center gap-2 rounded-[14px] border border-input-strong bg-card pl-4 pr-2 shadow-card transition-[border-color,box-shadow] duration-150 focus-within:border-focus focus-within:shadow-[0_0_0_4px_rgb(0_0_0/0.06)] ${
+          big ? "h-14" : "h-12"
         }`}
       >
-        <Sparkles size={20} className="shrink-0 text-orange-ink" aria-hidden="true" />
+        <Search size={19} className="shrink-0 text-muted" aria-hidden="true" />
         <label htmlFor="smart-search" className="sr-only">
           {t.search.label}
         </label>
@@ -46,7 +47,7 @@ export function SmartSearch({ initial = "", size = "lg", onSearch, showChips = t
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={t.search.placeholder}
-          className={`min-w-0 flex-1 bg-transparent font-medium text-ink placeholder:text-muted/80 focus:outline-none ${
+          className={`min-w-0 flex-1 bg-transparent text-ink placeholder:text-placeholder focus:outline-none focus-visible:shadow-none focus-visible:outline-none ${
             big ? "text-base sm:text-lg" : "text-base"
           }`}
           autoComplete="off"
@@ -55,8 +56,8 @@ export function SmartSearch({ initial = "", size = "lg", onSearch, showChips = t
         <button
           type="submit"
           aria-label={t.search.submit}
-          className={`grid shrink-0 place-items-center rounded-full bg-orange text-ink transition-colors hover:bg-[#FF8550] ${
-            big ? "h-12 w-12" : "h-10 w-10"
+          className={`grid shrink-0 place-items-center rounded-control bg-brand text-white shadow-btn transition-colors hover:bg-brand-hover ${
+            big ? "h-10 w-10" : "h-9 w-9"
           }`}
         >
           <ArrowUp size={20} />
@@ -64,8 +65,8 @@ export function SmartSearch({ initial = "", size = "lg", onSearch, showChips = t
       </form>
 
       {showChips && (
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap">
-          {t.search.chips.map((chip) => (
+        <div className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+          {t.search.chips[mealTimeForHour(new Date().getHours())].map((chip) => (
             <button
               key={chip}
               type="button"
@@ -73,7 +74,7 @@ export function SmartSearch({ initial = "", size = "lg", onSearch, showChips = t
                 setQ(chip);
                 submit(chip);
               }}
-              className="chip shrink-0 !min-h-9 !text-[13px]"
+              className="chip shrink-0"
             >
               {chip}
             </button>

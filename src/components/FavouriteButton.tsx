@@ -30,11 +30,11 @@ export function FavouriteButton({ dish, variant = "icon" }: { dish: Dish; varian
   return (
     <motion.button
       type="button"
-      whileTap={{ scale: 0.85 }}
+      whileTap={{ scale: 0.9 }}
       onClick={onClick}
       aria-pressed={isFav}
       aria-label={isFav ? t.common.removeFrom(dish.name) : t.common.saveTo(dish.name)}
-      className="grid h-10 w-10 place-items-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur-sm hover:bg-white"
+      className="grid h-9 w-9 place-items-center rounded-full bg-white/95 text-zinc-900 shadow-card ring-1 ring-black/5 backdrop-blur-sm hover:bg-white"
     >
       <Heart size={18} className={isFav ? "fill-tomato text-tomato" : ""} />
     </motion.button>

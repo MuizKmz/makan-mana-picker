@@ -40,15 +40,15 @@ export default function NearbyPage() {
     <Page title={t.nearby.title}>
       <section className="container-page pt-8 md:pt-12">
         <div className="max-w-2xl">
-          <h1 className="text-4xl font-extrabold sm:text-5xl">{t.nearby.headline}</h1>
+          <h1 className="text-3xl font-semibold sm:text-4xl">{t.nearby.headline}</h1>
           <p className="mt-3 text-lg text-muted">
             {t.nearby.sub}
           </p>
         </div>
 
         <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
-          <div className="rounded-card border border-line bg-white p-6">
-            <h2 className="text-lg font-extrabold">{t.nearby.step1}</h2>
+          <div className="glow-card p-6">
+            <h2 className="text-lg font-semibold">{t.nearby.step1}</h2>
             <button type="button" onClick={locate} disabled={status === "locating"} className="btn-primary mt-4 w-full sm:w-auto">
               <LocateFixed size={18} /> {status === "locating" ? t.nearby.locating : status === "ready" ? t.nearby.found : t.nearby.useLocation}
             </button>
@@ -58,7 +58,7 @@ export default function NearbyPage() {
               {status === "unsupported" && t.nearby.unsupported}
               {(status === "idle" || status === "locating") && t.nearby.idle}
             </p>
-            <label htmlFor="area" className="mt-4 block text-sm font-bold">
+            <label htmlFor="area" className="mt-4 block text-sm font-medium">
               {t.nearby.area}
             </label>
             <input
@@ -72,12 +72,12 @@ export default function NearbyPage() {
                 }
               }}
               placeholder="Mount Austin, Johor Bahru"
-              className="mt-1.5 h-12 w-full rounded-2xl border-2 border-line bg-white px-4 font-medium focus:border-orange focus:outline-none"
+              className="mt-1.5 h-11 w-full rounded-control border border-input-line bg-card px-3.5 shadow-card hover:border-input-strong focus:border-focus focus:outline-none"
             />
           </div>
 
-          <div className="rounded-card border border-line bg-white p-6">
-            <h2 className="text-lg font-extrabold">{t.nearby.step2}</h2>
+          <div className="glow-card p-6">
+            <h2 className="text-lg font-semibold">{t.nearby.step2}</h2>
             <form
               className="mt-4 flex gap-2"
               onSubmit={(e) => {
@@ -93,7 +93,7 @@ export default function NearbyPage() {
                 value={what}
                 onChange={(e) => setWhat(e.target.value)}
                 placeholder={t.nearby.whatPlaceholder}
-                className="h-12 min-w-0 flex-1 rounded-2xl border-2 border-line bg-white px-4 font-medium focus:border-orange focus:outline-none"
+                className="h-11 min-w-0 flex-1 rounded-control border border-input-line bg-card px-3.5 shadow-card hover:border-input-strong focus:border-focus focus:outline-none"
               />
               <button type="submit" className="btn-primary !px-4" aria-label={t.nearby.open}>
                 <Search size={18} />
@@ -116,7 +116,7 @@ export default function NearbyPage() {
                 </a>
               ))}
             </div>
-            <p className="mt-5 text-sm font-bold">{t.nearby.fastFood}</p>
+            <p className="mt-5 text-sm font-medium">{t.nearby.fastFood}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {FAST_FOOD.map((b) => (
                 <a key={b} href={mapsSearchUrl(b, near)} target="_blank" rel="noreferrer" className="chip !min-h-9">

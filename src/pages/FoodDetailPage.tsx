@@ -43,23 +43,23 @@ export default function FoodDetailPage() {
 
         <div className="mt-4 grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
           <motion.div layoutId={`dish-${dish.id}`}>
-            <DishImage dish={dish} className="aspect-[4/3] rounded-[2rem]" credit eager />
+            <DishImage dish={dish} className="aspect-[4/3] rounded-tile" credit eager />
           </motion.div>
 
           <div>
-            <p className="text-sm font-semibold text-orange-ink">
+            <p className="text-sm font-medium text-orange-ink">
               {t.cuisine[dish.cuisine]} · {t.category[dish.category]}
             </p>
-            <h1 className="mt-2 text-4xl font-extrabold sm:text-5xl">{dish.name}</h1>
+            <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">{dish.name}</h1>
             <p className="mt-4 text-lg text-ink/85">{desc(dish)}</p>
 
             <dl className="mt-6 grid grid-cols-2 gap-3">
               {facts.map(({ icon: Icon, label, value }) => (
-                <div key={label} className="rounded-2xl bg-cream p-4">
-                  <dt className="flex items-center gap-1.5 text-xs font-semibold text-muted">
+                <div key={label} className="glow-card p-3.5">
+                  <dt className="flex items-center gap-1.5 text-xs font-medium text-muted">
                     <Icon size={14} /> {label}
                   </dt>
-                  <dd className="mt-1 text-sm font-bold">{value}</dd>
+                  <dd className="mt-1 text-sm font-medium">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -74,8 +74,8 @@ export default function FoodDetailPage() {
               <FavouriteButton dish={dish} variant="full" />
             </div>
 
-            <div className="mt-8 rounded-2xl border border-line bg-white p-5">
-              <h2 className="text-base font-extrabold">{t.viral.detailTitle(dish.name)}</h2>
+            <div className="mt-8 card p-5">
+              <h2 className="text-base font-semibold">{t.viral.detailTitle(dish.name)}</h2>
               <p className="mt-1 text-sm text-muted">{t.viral.detailSub}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <a href={tiktokSearchUrl(dish.name)} target="_blank" rel="noreferrer" className="chip">
@@ -97,7 +97,7 @@ export default function FoodDetailPage() {
 
       {related.length > 0 && (
         <section className="container-page mt-20">
-          <h2 className="text-2xl font-extrabold sm:text-3xl">{t.detail.related(dish.name)}</h2>
+          <h2 className="text-xl font-semibold sm:text-2xl">{t.detail.related(dish.name)}</h2>
           <motion.div variants={stagger} initial="initial" whileInView="animate" viewport={{ once: true }} className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {related.map((d) => (
               <DishCard key={d.id} dish={d} />

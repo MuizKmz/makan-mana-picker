@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
-/* Design tokens: one source of truth for colour, type and radius. */
+/* Dark mode is class-based: add "dark" to <html> to switch (toggle not built yet). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens: the only place with colour values.
+ * Follows the Zora design kit: neutral surfaces, one brand colour (the "module" colour),
+ * hairline borders, soft shadows, neutral focus, 600 as the heaviest weight.
+ */
 @theme {
+  /* Brand ("module") colour: the Zora Service orange, deep enough for white text (5.2:1). */
+  --color-brand: #C2410C;
+  --color-brand-hover: #B23C0B;
+  --color-brand-active: #973309;
+  --color-brand-light: #FCF6F3;
+  --color-brand-line: #EECABB;
+  --color-brand-chip: #F6E4DD;
+  --color-brand-chip-text: #973309;
+
+  /* Food colours, kept for the wheel and plate tiles only. */
   --color-orange: #F97336;
   --color-orange-deep: #E85D24;
-  --color-cream: #FFF8EF;
-  --color-bg: #FFFCF7;
   --color-tomato: #EF5350;
   --color-avocado: #6D9255;
-  --color-ink: #24211F;
-  --color-muted: #6B645D; /* darkened from #827B73 to reach 4.5:1 on cream */
-  --color-orange-ink: #B8441B; /* orange for small text (5.3:1) */
-  --color-tomato-ink: #C2362F; /* red for small text (4.7:1+) */
-  --color-avocado-deep: #4F7A3B; /* green fill that carries white text (5:1) */
-  --color-line: #EFE6DA;
 
-  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  /* Neutrals */
+  --color-bg: #F9F9FA;
+  --color-card: #FFFFFF;
+  --color-inset: #F7F7F9;
+  --color-cream: #F4F4F5; /* quiet fills: segmented controls, hovered icons */
+  --color-cream-hover: #E9E9EC;
+  --color-line: #E4E7EC;
+  --color-row-line: #F2F4F7;
+  --color-input-line: #E4E4E7;
+  --color-input-strong: #D4D4D8;
+  --color-shell: #FFFFFF; /* top bar, tab bar, footer */
+  --color-hover: #FAFAFA; /* hovered rows and quiet buttons */
+  --color-placeholder: #A1A1AA;
+  --color-focus: #A1A1AA; /* neutral focus border */
+  --color-ink: #18181B;
+  --color-ink-soft: #3F3F46;
+  --color-muted: #667085;
+  --color-subtle: #475467;
 
-  --radius-card: 1.5rem;
+  /* Text-safe accents (all ≥ 4.5:1 on white) */
+  --color-orange-ink: #C2410C;
+  --color-tomato-ink: #B42318;
+  --color-avocado-deep: #067647;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Geist", "Inter", system-ui, sans-serif;
+
+  /* font-bold and font-extrabold both render at 600, like the kit. */
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+
+  --radius-card: 12px;
+  --radius-tile: 16px;
+  --radius-control: 10px;
   --radius-pill: 999px;
 
-  --shadow-lift: 0 18px 40px -18px rgba(36, 33, 31, 0.28);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-lift: 0 6px 20px rgb(0 0 0 / 0.05);
+  --shadow-raise: 0 1px 3px rgb(0 0 0 / 0.1);
+  --shadow-panel: 0 24px 60px rgb(0 0 0 / 0.14), 0 4px 14px rgb(0 0 0 / 0.06);
+  --shadow-btn: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(0 0 0 / 0.1);
+
+  --ease-house: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/*
+ * Dark mode, ready for later: these override the tokens when <html class="dark">.
+ * Values follow the Zora kit's dark palette. Nothing sets the class yet.
+ */
+html.dark {
+  color-scheme: dark;
+  --color-shell: #0C0C0F;
+  --color-hover: rgb(255 255 255 / 0.04);
+  --color-placeholder: #71717A;
+  --color-focus: #71717A;
+  --color-tomato-ink: #F97066;
+  --color-avocado-deep: #47CD89;
+  --color-bg: #121215;
+  --color-card: #1C1C21;
+  --color-inset: #18181C;
+  --color-cream: #26262C;
+  --color-cream-hover: #303037;
+  --color-line: #2A2A30;
+  --color-row-line: rgb(255 255 255 / 0.06);
+  --color-input-line: #33333A;
+  --color-input-strong: #45454D;
+  --color-ink: #F4F4F5;
+  --color-ink-soft: #D4D4D8;
+  --color-muted: #98A2B3;
+  --color-subtle: #B4BCC8;
+  --color-brand-light: color-mix(in srgb, #C2410C 16%, transparent);
+  --color-brand-line: color-mix(in srgb, #C2410C 40%, transparent);
+  --color-brand-chip: color-mix(in srgb, #C2410C 22%, transparent);
+  --color-brand-chip-text: color-mix(in srgb, #C2410C 45%, white);
+  --color-orange-ink: #FB8A4E;
+  --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 8px 24px rgb(0 0 0 / 0.45);
+  --shadow-panel: 0 24px 60px rgb(0 0 0 / 0.55), 0 4px 14px rgb(0 0 0 / 0.35);
+}
+
+/* Dark chips and notes: see-through washes of their dot colour, with light text. */
+html.dark .tag { background: rgb(152 162 179 / 0.14); border-color: rgb(152 162 179 / 0.34); color: #D0D5DD; }
+html.dark .tag-hot { background: rgb(240 68 56 / 0.14); border-color: rgb(240 68 56 / 0.34); color: #FDA29B; }
+html.dark .tag-ok { background: rgb(23 178 106 / 0.14); border-color: rgb(23 178 106 / 0.34); color: #75E0A7; }
+html.dark .tag-brand { background: rgb(194 65 12 / 0.18); border-color: rgb(194 65 12 / 0.4); color: #FDB68A; }
+html.dark .badge-ok { background: rgb(23 178 106 / 0.16); color: #75E0A7; }
+html.dark .note-warn { background: rgb(247 144 9 / 0.12); border-color: rgb(247 144 9 / 0.34); color: #FEC84B; }
+html.dark .note-warn svg { color: #FDB022; }
+html.dark .note-error { background: rgb(240 68 56 / 0.12); border-color: rgb(240 68 56 / 0.34); color: #FDA29B; }
+
+/*
+ * Theme switch: the new theme is revealed as a circle growing from the click (see lib/theme.ts).
+ * The browser's own cross-fade is turned off so only the circle moves.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) { z-index: 1; }
+
+:root {
+  /* Film grain for .mesh: fractal noise, a light layer and a dark layer. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
 }
 
 @layer base {
@@ -34,23 +141,35 @@
     background: var(--color-bg);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    font-size: 15px;
+    letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
     line-height: 1.55;
   }
 
   h1, h2, h3 {
-    letter-spacing: -0.02em;
-    line-height: 1.08;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
   }
 
+  /* Neutral focus: grey ring and a soft halo, not a coloured glow. */
   :focus-visible {
-    outline: 3px solid var(--color-orange);
-    outline-offset: 3px;
-    border-radius: 6px;
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px rgb(0 0 0 / 0.06);
   }
+
+  ::selection { background: var(--color-brand-chip); }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
@@ -62,95 +181,303 @@
     padding-inline: 1.25rem;
   }
 
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Plain card: white, hairline, faint shadow. */
+  .card {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Filter chip: outlined; chosen takes the brand chip colours. */
   .chip {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    min-height: 2.5rem;
-    padding: 0.4rem 0.95rem;
+    min-height: 2.25rem;
+    padding: 0.3rem 0.85rem;
     border-radius: var(--radius-pill);
-    background: white;
-    border: 1.5px solid var(--color-line);
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--color-ink);
+    background: var(--color-card);
+    border: 1px solid var(--color-input-line);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-ink-soft);
     cursor: pointer;
-    transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+    transition: border-color 0.12s, background-color 0.12s, color 0.12s;
   }
 
-  .chip:hover { border-color: #e2d3c0; }
+  .chip:hover { border-color: var(--color-input-strong); background: var(--color-hover); }
 
   .chip[aria-pressed="true"] {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
+    background: var(--color-brand-chip);
+    border-color: var(--color-brand-line);
+    color: var(--color-brand-chip-text);
+  }
+
+  /* Buttons: one filled button per screen, everything else outlined or quiet. */
+  .btn-primary,
+  .btn-ghost,
+  .btn-quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--radius-control);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.14s, border-color 0.14s, color 0.14s, transform 0.1s;
+  }
+
+  .btn-primary:active,
+  .btn-ghost:active,
+  .btn-quiet:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: var(--color-brand);
+    color: white;
+    box-shadow: var(--shadow-btn);
+  }
+
+  .btn-primary:hover { background: var(--color-brand-hover); }
+
+  .btn-ghost {
+    background: var(--color-card);
+    border: 1px solid var(--color-input-line);
+    color: var(--color-ink);
+  }
+
+  .btn-ghost:hover { background: var(--color-hover); border-color: var(--color-input-strong); }
+
+  .btn-quiet {
+    background: transparent;
+    color: var(--color-subtle);
+  }
+
+  .btn-quiet:hover { background: var(--color-cream); color: var(--color-ink); }
+
+  /* Small status chip: tint, hairline, text, and a dot before the label. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 1.5rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-line);
+    background: #F9FAFB;
+    color: #344054;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .tag::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #98A2B3;
+  }
+
+  .tag-hot { background: #FEF3F2; border-color: #FECDCA; color: #B42318; }
+  .tag-hot::before { background: #F04438; }
+  .tag-ok { background: #ECFDF3; border-color: #ABEFC6; color: #067647; }
+  .tag-ok::before { background: #17B26A; }
+  .tag-brand { background: var(--color-brand-light); border-color: var(--color-brand-line); color: var(--color-brand-active); }
+  .tag-brand::before { background: var(--color-brand); }
+
+  /* Round "done" badge (toast, thank-you screen). */
+  .badge-ok { background: #ECFDF3; color: #067647; }
+
+  /* Notes / banners (Zora kit): warning and error. */
+  .note {
+    display: flex;
+    gap: 0.5rem;
+    border-radius: var(--radius-control);
+    border: 1px solid;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+  .note-warn { background: #FFFAEB; border-color: #FEDF89; color: #93370D; }
+  .note-warn svg { color: #B54708; }
+  .note-error { background: #FEF3F2; border-color: #FECDCA; color: #912018; }
+
+  /* Segmented control (language toggle, tabs): grey pill, chosen item white and raised. */
+  .seg {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--radius-control);
+    background: var(--color-cream);
+  }
+
+  .seg > * {
+    border-radius: 8px;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-subtle);
+    transition: background-color 0.12s, color 0.12s;
+  }
+
+  .seg > [aria-pressed="true"],
+  .seg > [aria-current="page"] {
+    background: var(--color-card);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-raise);
+  }
+
+  /*
+   * Gradient "mesh" from the Zora kit: blurred radial blobs over a base-to-deep fade, plus film grain.
+   * Each module colour sets three variables; the mesh itself never changes.
+   */
+  .mesh {
+    --mesh-base: var(--color-brand);
+    --mesh-deep: #B83A0B;
+    --mesh-glow: #F5B64C;
+    --mesh-blur: 22px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--mesh-deep);
     color: white;
   }
 
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 3rem;
-    padding: 0.75rem 1.4rem;
-    border-radius: var(--radius-pill);
-    background: var(--color-orange);
-    color: var(--color-ink); /* ink on orange is 5.7:1; white was only 2.8:1 */
-    font-weight: 800;
-    cursor: pointer;
-    transition: background-color 0.15s;
+  .mesh::before {
+    content: "";
+    position: absolute;
+    inset: -25%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(30% 22% at 74% 22%, color-mix(in srgb, var(--mesh-glow) 62%, #fff) 0%, transparent 70%),
+      radial-gradient(46% 34% at 62% 30%, var(--mesh-glow) 0%, transparent 70%),
+      radial-gradient(42% 32% at 72% 55%, color-mix(in srgb, var(--mesh-glow) 50%, var(--mesh-base)) 0%, transparent 72%),
+      radial-gradient(28% 62% at 22% 55%, color-mix(in srgb, var(--mesh-deep) 72%, #16161a) 0%, transparent 72%),
+      radial-gradient(62% 30% at 50% 82%, var(--mesh-base) 0%, transparent 72%),
+      linear-gradient(180deg, var(--mesh-base) 0%, var(--mesh-deep) 100%);
+    filter: blur(var(--mesh-blur)) saturate(1.15);
   }
 
-  .btn-primary:hover { background: #FF8550; }
-
-  .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 3rem;
-    padding: 0.75rem 1.25rem;
-    border-radius: var(--radius-pill);
-    background: white;
-    border: 1.5px solid var(--color-line);
-    color: var(--color-ink);
-    font-weight: 700;
-    cursor: pointer;
+  /* Film grain: two layers of SVG fractal noise, one light and one dark. */
+  .mesh::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0.22;
+    background-image: var(--grain);
+    background-size: 200px 200px;
   }
 
-  .btn-ghost:hover { border-color: #e2d3c0; }
+  @media (prefers-reduced-transparency: reduce) {
+    .mesh::after { display: none; }
+  }
+
+  /* Module colours (from the Zora MES palette). */
+  .mesh-orange { --mesh-base: #C2410C; --mesh-deep: #B83A0B; --mesh-glow: #F5B64C; }
+  .mesh-blue { --mesh-base: #2563EB; --mesh-deep: #1C3FBF; --mesh-glow: #E6866D; }
+  .mesh-teal { --mesh-base: #0F766E; --mesh-deep: #0B5C57; --mesh-glow: #F0A37C; }
+  .mesh-red { --mesh-base: #B42318; --mesh-deep: #7A1A12; --mesh-glow: #F5A97C; }
+
+  /* Wide cards: blobs stretched for a landscape shape, so no hard bands appear. */
+  .mesh-wide::before {
+    background:
+      radial-gradient(26% 50% at 80% 22%, color-mix(in srgb, var(--mesh-glow) 62%, #fff) 0%, transparent 70%),
+      radial-gradient(42% 75% at 70% 38%, var(--mesh-glow) 0%, transparent 70%),
+      radial-gradient(36% 85% at 12% 65%, color-mix(in srgb, var(--mesh-deep) 72%, #16161a) 0%, transparent 72%),
+      linear-gradient(160deg, var(--mesh-base) 0%, var(--mesh-deep) 100%);
+  }
+
+  /* Round see-through badge for an icon on a mesh tile. */
+  .mesh-badge {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.18);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
+  }
+
+  /*
+   * White card with a soft brand bloom in the top-right corner (Zora KPI card).
+   * Use for "fact" cards; lists and reading surfaces stay plain white.
+   */
+  .glow-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background:
+      radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--color-brand-chip) 75%, transparent) 0%, transparent 65%),
+      var(--color-card);
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  /* ---------- Wheel ---------- */
+
+  /* Raised centre button: white dome, dark ring, soft drop. */
+  .wheel-hub {
+    background: radial-gradient(circle at 35% 28%, #FFFFFF 0%, #F6F6F7 45%, #DCDCE1 100%);
+    box-shadow:
+      0 0 0 4px #18181B,
+      0 0 0 6px rgb(255 255 255 / 0.18),
+      0 10px 18px rgb(0 0 0 / 0.3),
+      inset 0 -4px 8px rgb(0 0 0 / 0.12),
+      inset 0 2px 2px rgb(255 255 255 / 0.9);
+  }
+
+  /* Bulbs twinkle in two alternating sets; while spinning they chase faster. */
+  .wheel-bulbs .bulb { animation: bulb-blink 1.6s ease-in-out infinite; }
+  .wheel-bulbs .bulb-b { animation-delay: -0.8s; }
+  .wheel-bulbs.is-busy .bulb { animation-duration: 0.36s; }
+  .wheel-bulbs.is-busy .bulb-b { animation-delay: -0.18s; }
+
+  /* Slow idle turn for the decorative wheel on Home. */
+  .wheel-idle { animation: wheel-idle 48s linear infinite; }
+
+  /* 3D wheel: a tilted face on top of stacked edge layers. Tilt follows the mouse a little. */
+  .wheel3d {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    perspective: 1100px;
+  }
+
+  .wheel3d-body {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(calc(26deg + var(--tilt-x))) rotateY(calc(-16deg + var(--tilt-y))) rotateZ(4deg);
+    transition: transform 0.6s var(--ease-house);
+  }
+
+  .wheel3d-edge {
+    position: absolute;
+    inset: 1%;
+    border-radius: 999px;
+    background: linear-gradient(160deg, #3A3A41, #111114);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wheel-bulbs .bulb, .wheel-idle { animation: none; }
+    .wheel3d-body { transition: none; }
+  }
 }
 
-/* Spin-result frame: an orange glow turning slowly around the card. */
-@property --glow-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
+@keyframes bulb-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
 }
 
-.glow-frame {
-  position: relative;
-  isolation: isolate;
-  background: conic-gradient(from var(--glow-angle), var(--color-orange), #FFD29A, var(--color-tomato), #FFD29A, var(--color-orange));
-  animation: glow-turn 6s linear infinite;
-}
-
-/* A blurred copy behind the frame gives the soft outer glow. */
-.glow-frame::before {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  z-index: -1;
-  border-radius: inherit;
-  background: inherit;
-  filter: blur(22px);
-  opacity: 0.45;
-}
-
-@keyframes glow-turn {
-  to { --glow-angle: 360deg; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .glow-frame { animation: none; }
+@keyframes wheel-idle {
+  to { transform: rotate(360deg); }
 }

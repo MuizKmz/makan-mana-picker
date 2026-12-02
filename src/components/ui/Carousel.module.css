@@ -14,8 +14,8 @@
 }
 
 .viewport:focus-visible {
-  outline: 3px solid var(--color-orange);
-  outline-offset: 3px;
+  outline: 2px solid #A1A1AA;
+  outline-offset: 2px;
 }
 
 .viewport[data-dragging] {
@@ -52,18 +52,20 @@
 .control {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-pill);
-  border: 1.5px solid var(--color-line);
-  background: white;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-input-line);
+  background: var(--color-card);
   color: var(--color-ink);
   cursor: pointer;
-  transition: border-color 0.15s;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.14s, background-color 0.14s;
 }
 
 .control:hover {
-  border-color: #e2d3c0;
+  border-color: var(--color-input-strong);
+  background: var(--color-hover);
 }
 
 .control[aria-disabled="true"] {
@@ -109,13 +111,13 @@
   height: 6px;
   overflow: hidden;
   border-radius: var(--radius-pill);
-  background: #e2d3c0;
+  background: var(--color-input-strong);
 }
 
 .dotFill {
   position: absolute;
   inset: 0;
-  background: var(--color-orange);
+  background: var(--color-brand-line);
 }
 
 /* Autoplay progress: fills across the active pill. */
@@ -123,7 +125,7 @@
   position: absolute;
   inset: 0;
   transform-origin: left;
-  background: var(--color-orange-deep);
+  background: var(--color-brand);
 }
 
 .visuallyHidden {
