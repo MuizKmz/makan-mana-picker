@@ -375,6 +375,7 @@ export const ms = {
     doneTest: "Mod ujian: tiada token GitHub, jadi mesej cuma dicatat di terminal.",
     viewIssue: "Tengok di GitHub",
     errRequired: "Isi ruangan ni dulu.",
+    errShort: "Tulis sikit lagi (sekurang-kurangnya 5 huruf).",
     errRate: "Banyak sangat mesej dalam masa singkat. Cuba lagi dalam 10 minit.",
     errFailed: "Tak dapat hantar sekarang.",
     errFallback: "Hantar melalui GitHub",

@@ -83,7 +83,9 @@ export function FeedbackDialog() {
     }
   };
 
-  const required = isShop ? title.trim() && origin.trim() && linkOk : isDish ? title.trim() : message.trim();
+  // Same minimums as the server (api/_lib/feedback.ts), so people see the reason before sending.
+  const messageOk = message.trim().length >= 5;
+  const required = isShop ? title.trim().length >= 2 && origin.trim().length >= 2 && linkOk : isDish ? title.trim().length >= 2 : messageOk;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,7 +107,10 @@ export function FeedbackDialog() {
       page: location.pathname,
     });
     if (res.ok) setStatus({ state: "done", url: res.url, test: !res.url && import.meta.env.DEV });
-    else setStatus({ state: "error", rate: res.error === "rate" });
+    else if (["title", "origin", "link", "message", "kind"].includes(res.error)) {
+      setMissing(true);
+      setStatus({ state: "idle" });
+    } else setStatus({ state: "error", rate: res.error === "rate" });
   };
 
   const fallback = () => {
@@ -172,14 +177,14 @@ export function FeedbackDialog() {
                 <div className="space-y-4 px-6 pb-5 pt-5">
                   {isShop ? (
                     <>
-                      <Field label={t.feedback.shopName} error={missing && !title.trim() ? t.feedback.errRequired : null}>
+                      <Field label={t.feedback.shopName} error={missing && title.trim().length < 2 ? t.feedback.errRequired : null}>
                         {(id, describedBy) => (
-                          <input id={id} aria-describedby={describedBy} aria-invalid={missing && !title.trim()} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} placeholder={t.feedback.shopNamePh} className={`${FIELD} h-11`} autoComplete="off" required />
+                          <input id={id} aria-describedby={describedBy} aria-invalid={missing && title.trim().length < 2} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} placeholder={t.feedback.shopNamePh} className={`${FIELD} h-11`} autoComplete="off" required />
                         )}
                       </Field>
-                      <Field label={t.feedback.shopArea} error={missing && !origin.trim() ? t.feedback.errRequired : null}>
+                      <Field label={t.feedback.shopArea} error={missing && origin.trim().length < 2 ? t.feedback.errRequired : null}>
                         {(id, describedBy) => (
-                          <input id={id} aria-describedby={describedBy} aria-invalid={missing && !origin.trim()} value={origin} onChange={(e) => setOrigin(e.target.value)} maxLength={80} placeholder={t.feedback.shopAreaPh} className={`${FIELD} h-11`} autoComplete="off" required />
+                          <input id={id} aria-describedby={describedBy} aria-invalid={missing && origin.trim().length < 2} value={origin} onChange={(e) => setOrigin(e.target.value)} maxLength={80} placeholder={t.feedback.shopAreaPh} className={`${FIELD} h-11`} autoComplete="off" required />
                         )}
                       </Field>
                       <Field label={t.feedback.shopLink} error={missing && !linkOk ? t.feedback.errLink : null}>
@@ -193,9 +198,9 @@ export function FeedbackDialog() {
                     </>
                   ) : isDish ? (
                     <>
-                      <Field label={t.feedback.dishName} error={missing && !title.trim() ? t.feedback.errRequired : null}>
+                      <Field label={t.feedback.dishName} error={missing && title.trim().length < 2 ? t.feedback.errRequired : null}>
                         {(id, describedBy) => (
-                          <input id={id} aria-describedby={describedBy} aria-invalid={missing && !title.trim()} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} placeholder={t.feedback.dishNamePh} className={`${FIELD} h-11`} autoComplete="off" required />
+                          <input id={id} aria-describedby={describedBy} aria-invalid={missing && title.trim().length < 2} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} placeholder={t.feedback.dishNamePh} className={`${FIELD} h-11`} autoComplete="off" required />
                         )}
                       </Field>
                       <Field label={t.feedback.origin}>
@@ -217,9 +222,9 @@ export function FeedbackDialog() {
                           ))}
                         </div>
                       </div>
-                      <Field label={t.feedback.message} error={missing && !message.trim() ? t.feedback.errRequired : null}>
+                      <Field label={t.feedback.message} error={missing && !messageOk ? (message.trim() ? t.feedback.errShort : t.feedback.errRequired) : null}>
                         {(id, describedBy) => (
-                          <textarea id={id} aria-describedby={describedBy} aria-invalid={missing && !message.trim()} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={2000} rows={5} placeholder={t.feedback.messagePh} className={`${FIELD} resize-y py-2.5`} required />
+                          <textarea id={id} aria-describedby={describedBy} aria-invalid={missing && !messageOk} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={2000} rows={5} placeholder={t.feedback.messagePh} className={`${FIELD} resize-y py-2.5`} required />
                         )}
                       </Field>
                     </>

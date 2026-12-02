@@ -375,6 +375,7 @@ export const en: Dict = {
     doneTest: "Test mode: no GitHub token, so the message was only logged in the terminal.",
     viewIssue: "See it on GitHub",
     errRequired: "Fill this in first.",
+    errShort: "Write a little more (at least 5 characters).",
     errRate: "Too many messages in a short time. Try again in 10 minutes.",
     errFailed: "Couldn't send it right now.",
     errFallback: "Send through GitHub instead",
