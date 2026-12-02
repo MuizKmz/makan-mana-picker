@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { CircleCheck, ExternalLink, TriangleAlert, X } from "lucide-react";
+import { CircleCheck, TriangleAlert, X } from "lucide-react";
 import { useFeedback } from "../store/useFeedback";
 import { useLang, useT } from "../i18n";
 import { githubFallbackUrl, sendFeedback } from "../services/feedbackService";
@@ -161,12 +161,7 @@ export function FeedbackDialog() {
                 <p className="mt-3 font-display text-lg font-semibold">{t.feedback.doneTitle}</p>
                 <p className="mt-1 text-sm text-muted" role="status">{t.feedback.doneBody}</p>
                 {status.test && <p className="mt-3 rounded-control bg-cream px-3 py-2 text-xs text-subtle">{t.feedback.doneTest}</p>}
-                <div className="mt-5 flex flex-wrap justify-center gap-2">
-                  {status.url && (
-                    <a href={status.url} target="_blank" rel="noreferrer" className="btn-ghost">
-                      <ExternalLink size={16} /> {t.feedback.viewIssue}
-                    </a>
-                  )}
+                <div className="mt-5 flex justify-center">
                   <button type="button" onClick={onClose} className="btn-primary">
                     {t.feedback.close}
                   </button>

@@ -346,6 +346,12 @@ html.dark .note-error { background: rgb(240 68 56 / 0.12); border-color: rgb(240
     overflow: hidden;
     background-color: var(--mesh-deep);
     color: white;
+    /*
+     * Safari (iOS and Mac) does not clip the blurred ::before layer to border-radius, so tiles and the
+     * round Spin button showed square corners. A mask forces Safari to clip to the rounded shape.
+     */
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+    mask-image: radial-gradient(white, black);
   }
 
   .mesh::before {
